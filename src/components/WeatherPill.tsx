@@ -1,10 +1,10 @@
-/** Weather right now. A tap previews the next weather type on the map. */
+/** Weather right now. A tap shows the next weather type on the map. */
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { WeatherCategory, WeatherSnapshot } from '../types/geo';
 import { COLORS } from './theme';
 
-const ICONS: Record<WeatherCategory, keyof typeof MaterialCommunityIcons.glyphMap> = {
+export const WEATHER_ICONS: Record<WeatherCategory, keyof typeof MaterialCommunityIcons.glyphMap> = {
   clear: 'weather-sunny',
   partly_cloudy: 'weather-partly-cloudy',
   cloudy: 'weather-cloudy',
@@ -22,15 +22,18 @@ export const formatTemperature = (celsius: number): string =>
 export interface WeatherPillProps {
   /** Null while loading. */
   weather: WeatherSnapshot | null;
-  /** `preview` is a made-up weather, `sample` the forecast bundled with the app. */
-  kind: 'live' | 'sample' | 'preview';
-  onPreviewNext: () => void;
+  /**
+   * `sample` is the forecast bundled with the app and `preview` a made-up weather.
+   * `demo` is made up too, but counts as real in the game.
+   */
+  kind: 'live' | 'sample' | 'preview' | 'demo';
+  onShowNext: () => void;
 }
 
-const SOURCE_TEXT = { live: 'SMHI', sample: 'Sparat', preview: 'Prov' };
-const SOURCE_LABEL = { live: 'från SMHI', sample: 'sparad prognos', preview: 'förhandsvisning' };
+const SOURCE_TEXT = { live: 'SMHI', sample: 'Sparat', preview: 'Prov', demo: 'Demo' };
+const SOURCE_LABEL = { live: 'från SMHI', sample: 'sparad prognos', preview: 'förhandsvisning', demo: 'demoläge' };
 
-export function WeatherPill({ weather, kind, onPreviewNext }: WeatherPillProps) {
+export function WeatherPill({ weather, kind, onShowNext }: WeatherPillProps) {
   if (!weather) return <Text style={styles.source}>Hämtar vädret …</Text>;
   return (
     <Pressable
@@ -38,10 +41,10 @@ export function WeatherPill({ weather, kind, onPreviewNext }: WeatherPillProps) 
       accessibilityLabel={`Väder: ${weather.description}, ${formatTemperature(weather.temperature)}, ${SOURCE_LABEL[kind]}`}
       accessibilityHint="Visar nästa väder på kartan"
       hitSlop={{ top: 6, bottom: 10, left: 4, right: 8 }}
-      onPress={onPreviewNext}
+      onPress={onShowNext}
       style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
     >
-      <MaterialCommunityIcons name={ICONS[weather.category]} size={22} color={COLORS.forest} />
+      <MaterialCommunityIcons name={WEATHER_ICONS[weather.category]} size={22} color={COLORS.forest} />
       <View>
         <Text style={styles.temperature}>{formatTemperature(weather.temperature)}</Text>
         <Text style={styles.source}>{SOURCE_TEXT[kind]}</Text>
