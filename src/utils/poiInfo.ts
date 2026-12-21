@@ -1,7 +1,8 @@
-/** Swedish texts for the preview card, one function for all kinds of places. */
+/** Swedish texts for the top of the detail sheet, one function for all kinds of places. */
 import type MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import type { MapDatasets } from '../services/dataRepository';
 import type { PoiKind } from '../types/mapBridge';
+import { formatCount, formatDistance } from './format';
 import { DISCOVERY_RANGE_M } from './mapVisibility';
 
 export interface PoiInfo {
@@ -10,14 +11,6 @@ export interface PoiInfo {
   /** Short facts shown on one line. */
   facts: string[];
   body: string | null;
-}
-
-const decimal = (value: number): string => value.toFixed(1).replace('.', ',');
-
-/** "340 m" or "2,4 km". */
-export function formatDistance(meters: number): string {
-  if (meters < 995) return `${Math.round(meters / 5) * 5} m`;
-  return meters < 9950 ? `${decimal(meters / 1000)} km` : `${Math.round(meters / 1000)} km`;
 }
 
 /** Looks up a tapped place. Null if the data has been replaced since the tap. */
@@ -35,11 +28,11 @@ export function describePoi(
         const inRange = poi.distanceMeters !== null && poi.distanceMeters <= DISCOVERY_RANGE_M;
         return {
           icon: 'help-circle-outline',
-          title: 'Okänd fornlämning',
+          title: 'Oupptäckt fornlämning',
           facts: away,
           body: inRange
             ? 'Du är framme! Här finns något från förr att upptäcka.'
-            : `Gå närmare än ${DISCOVERY_RANGE_M} meter för att upptäcka vad som finns här.`,
+            : `Gå närmare (inom ${DISCOVERY_RANGE_M} m) för att låsa upp vad som finns här.`,
         };
       }
       const facts = [monument.type === monument.name ? null : monument.type, monument.raaNumber, ...away];
@@ -47,7 +40,7 @@ export function describePoi(
         icon: 'pillar',
         title: monument.name,
         facts: facts.filter((fact): fact is string => fact !== null),
-        body: monument.shortDescription || null,
+        body: null,
       };
     }
     case 'firepit': {
@@ -66,7 +59,7 @@ export function describePoi(
       return {
         icon: 'pine-tree',
         title: reserve.name,
-        facts: ['Naturreservat', `${Math.round(reserve.areaHa)} hektar`],
+        facts: ['Naturreservat', `${formatCount(reserve.areaHa)} hektar`],
         body: reserve.description || null,
       };
     }
