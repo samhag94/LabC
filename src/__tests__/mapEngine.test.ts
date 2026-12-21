@@ -3,9 +3,11 @@ import { hashEngineSources } from '../../scripts/engineHash';
 import mapEngine from '../map/generated/mapEngine.json';
 import { getBundledMapDatasets, getMunicipalityBoundary } from '../services/dataRepository';
 import { parseMapMessage, parseRNMessage } from '../types/mapBridge';
-import { buildMapWorld, landmarkFor, STARTER_REVEALED } from '../utils/mapWorld';
+import { NEW_GAME, START_POSITION } from '../store/progressState';
+import { buildMapWorld, landmarkFor } from '../utils/mapWorld';
 import { isRevealed } from '../utils/mapVisibility';
-import { describePoi, formatDistance } from '../utils/poiInfo';
+import { formatCount, formatDate, formatDistance, formatPercent } from '../utils/format';
+import { describePoi } from '../utils/poiInfo';
 
 describe('bundled engine', () => {
   it('is built from the current sources (run `npm run build:map` if this fails)', () => {
@@ -53,17 +55,16 @@ describe('buildMapWorld', () => {
     expect(landmarkFor('Något helt annat')).toBe('cairn');
   });
 
-  it('starts with Gömmaren and Huddinge centrum revealed, but not Orlången', () => {
-    expect(isRevealed({ lat: 59.2528, lng: 17.919 }, STARTER_REVEALED)).toBe(true);
-    expect(isRevealed({ lat: 59.2367, lng: 17.9819 }, STARTER_REVEALED)).toBe(true);
-    expect(isRevealed({ lat: 59.2012, lng: 18.0272 }, STARTER_REVEALED)).toBe(false);
+  it('starts with a small revealed area around the starting point', () => {
+    expect(isRevealed(START_POSITION, NEW_GAME.starters)).toBe(true);
+    expect(isRevealed({ lat: 59.2367, lng: 17.9819 }, NEW_GAME.starters)).toBe(false);
   });
 
   it('describes tapped places in Swedish without giving away undiscovered ones', () => {
     const fort = data.monuments.find(({ type }) => type === 'Fornborg')!;
     const tap = { id: fort.id, kind: 'monument' as const };
     const unknown = describePoi(data, { ...tap, distanceMeters: 320 }, [])!;
-    expect(unknown).toMatchObject({ title: 'Okänd fornlämning', facts: ['320 m bort'] });
+    expect(unknown).toMatchObject({ title: 'Oupptäckt fornlämning', facts: ['320 m bort'] });
     expect(JSON.stringify(unknown)).not.toContain('Fornborg');
     expect(describePoi(data, { ...tap, distanceMeters: 20 }, [])!.body).toContain('framme');
     expect(describePoi(data, { ...tap, distanceMeters: null }, [fort.id])!.title).toBe(fort.name);
@@ -75,7 +76,12 @@ describe('buildMapWorld', () => {
     expect(poi('trail', 'saknas')).toBeNull();
   });
 
-  it('rounds distances like a person would', () => {
+  it('writes numbers, shares and dates in Swedish', () => {
     expect([3, 48, 997, 2440, 83_861].map(formatDistance)).toEqual(['5 m', '50 m', '1,0 km', '2,4 km', '84 km']);
+    expect([0, 999, 1234, 1_234_567].map(formatCount)).toEqual(['0', '999', '1\u00A0234', '1\u00A0234\u00A0567']);
+    expect([0, 0.0004, 0.0123, 0.366, 0.9999, 1].map(formatPercent)).toEqual(
+      ['0', '<0,1', '1,2', '37', '99', '100'].map((text) => `${text}\u00A0%`),
+    );
+    expect(formatDate(new Date(2026, 11, 21, 23, 30).toISOString())).toBe('21 december 2026');
   });
 });

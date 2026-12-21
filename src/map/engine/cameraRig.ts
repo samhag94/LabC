@@ -18,6 +18,8 @@ const TILT_3D = 52;
 const MAX_TILT = 64;
 /** Rays towards the horizon are cut off at this many camera distances. */
 const HORIZON = 4;
+/** How fast the camera catches up with a walking player. Same as the figure. */
+const GLIDE_PER_S = 5;
 
 interface View {
   x: number;
@@ -44,6 +46,8 @@ export class CameraRig {
   readonly camera = new PerspectiveCamera(FOV, 1, 1, 10_000);
   readonly view: View = { x: 0, z: 0, zoom: 12, bearing: 0, tilt: TILT_3D };
   private flight: Flight | null = null;
+  /** Where the camera glides while it follows a walking player. */
+  private goal: ScenePoint | null = null;
   private velocity: ScenePoint = { x: 0, z: 0 };
   private readonly ray = new Vector3();
   /** Terrain height under the target, so that close-ups do not cut into hills. */
@@ -60,7 +64,7 @@ export class CameraRig {
   }
 
   get isMoving(): boolean {
-    return this.flight !== null || Math.hypot(this.velocity.x, this.velocity.z) > this.distance * 0.01;
+    return this.flight !== null || this.goal !== null || Math.hypot(this.velocity.x, this.velocity.z) > this.distance * 0.01;
   }
 
   resize(width: number, height: number): void {
@@ -75,6 +79,7 @@ export class CameraRig {
   flyTo(change: Partial<View>, instant = false): void {
     // Repeated button presses build on where the camera is going, not where it is.
     const start = this.flight?.to ?? this.view;
+    this.goal = null;
     const to = { ...start, ...change };
     Object.assign(to, clampToWorld(to));
     to.zoom = clampZoom(to.zoom);
@@ -95,6 +100,22 @@ export class CameraRig {
     };
   }
 
+  /**
+   * Follows a moving point. A flight would start from standstill each time it is
+   * called, which jerks; this keeps a steady speed however often it is called.
+   */
+  glideTo(point: ScenePoint): void {
+    const to = clampToWorld(point);
+    if (this.flight) {
+      // A zoom or jump in progress lands on the player's latest position.
+      Object.assign(this.flight.to, to);
+      return;
+    }
+    if (sceneDistance(this.view, to) > this.distance) return this.flyTo(to);
+    this.velocity = { x: 0, z: 0 };
+    this.goal = to;
+  }
+
   /** Steps the zoom; quick repeated presses add up. */
   zoomBy(delta: number): void {
     this.flyTo({ zoom: (this.flight?.to ?? this.view).zoom + delta });
@@ -107,6 +128,7 @@ export class CameraRig {
   /** Called when a finger touches the map. */
   stop(): void {
     this.flight = null;
+    this.goal = null;
     this.velocity = { x: 0, z: 0 };
   }
 
@@ -146,6 +168,11 @@ export class CameraRig {
       view.bearing = normalizeBearing(from.bearing + turn(from.bearing, to.bearing) * k);
       view.tilt = MathUtils.lerp(from.tilt, to.tilt, k);
       if (t === 1) this.flight = null;
+    } else if (this.goal) {
+      const ease = 1 - Math.exp(-dt * GLIDE_PER_S);
+      view.x += (this.goal.x - view.x) * ease;
+      view.z += (this.goal.z - view.z) * ease;
+      if (sceneDistance(view, this.goal) < 0.05) this.goal = null;
     } else if (this.isMoving) {
       this.moveBy(this.velocity.x * dt, this.velocity.z * dt);
       const drag = Math.exp(-dt * 4.5);

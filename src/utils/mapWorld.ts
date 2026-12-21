@@ -1,7 +1,7 @@
 /** Turns the app's datasets into the compact world that the map engine draws. */
 import type { PolygonRings } from '../types/geo';
 import type { MapDatasets } from '../services/dataRepository';
-import type { LandmarkKind, MapWorld, RevealedCircle } from '../types/mapBridge';
+import type { LandmarkKind, MapWorld } from '../types/mapBridge';
 import { getMonumentStory } from './monumentStory';
 
 /** 3D landmark for each kind of story; everything else becomes a cairn. */
@@ -42,18 +42,3 @@ export function buildMapWorld(data: MapDatasets, boundary: PolygonRings[]): MapW
     })),
   };
 }
-
-/**
- * Land that is already explored when the app starts for the first time: the
- * forest around Gömmaren and a walk from there to Huddinge centrum. It shows
- * at once what the map turns into, and what is left to discover.
- */
-export const STARTER_REVEALED: RevealedCircle[] = [
-  { lat: 59.2545, lng: 17.9205, radiusMeters: 1050 },
-  { lat: 59.2478, lng: 17.9285, radiusMeters: 650 },
-  { lat: 59.2441, lng: 17.9405, radiusMeters: 380 },
-  { lat: 59.2418, lng: 17.9515, radiusMeters: 320 },
-  { lat: 59.2397, lng: 17.9625, radiusMeters: 320 },
-  { lat: 59.2383, lng: 17.9725, radiusMeters: 340 },
-  { lat: 59.2367, lng: 17.9819, radiusMeters: 560 },
-];

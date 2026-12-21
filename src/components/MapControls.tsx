@@ -9,6 +9,11 @@ interface MapControlsProps {
   bearing: number;
   tiltMode: TiltMode;
   canRecenter: boolean;
+  /**
+   * Free height for the column. When it is too low, the zoom buttons go first,
+   * since pinching does the same, and then the compass.
+   */
+  height: number;
   onResetNorth: () => void;
   onToggleTilt: () => void;
   onZoom: (delta: number) => void;
@@ -32,28 +37,39 @@ const Icon = ({ name }: { name: keyof typeof MaterialCommunityIcons.glyphMap }) 
   <MaterialCommunityIcons name={name} size={26} color={COLORS.ink} />
 );
 
+const BUTTON = 48;
+const GAP = 10;
+
 export function MapControls(props: MapControlsProps) {
-  const { bearing, tiltMode, canRecenter, onResetNorth, onToggleTilt, onZoom, onRecenter } = props;
+  const { bearing, tiltMode, canRecenter, height, onResetNorth, onToggleTilt, onZoom, onRecenter } = props;
+  /** How many buttons there is room for. */
+  const slots = Math.floor((height + GAP) / (BUTTON + GAP));
   return (
     <View style={styles.column} pointerEvents="box-none">
-      <RoundButton label="Vrid kartan mot norr" onPress={onResetNorth}>
-        <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
-          <View style={[styles.needle, styles.north]} />
-          <View style={[styles.needle, styles.south]} />
-        </View>
-      </RoundButton>
+      {slots >= 3 && (
+        <RoundButton label="Vrid kartan mot norr" onPress={onResetNorth}>
+          <View style={{ transform: [{ rotate: `${-bearing}deg` }] }}>
+            <View style={[styles.needle, styles.north]} />
+            <View style={[styles.needle, styles.south]} />
+          </View>
+        </RoundButton>
+      )}
       <RoundButton
         label={tiltMode === '3d' ? 'Visa kartan rakt uppifrån' : 'Visa kartan i 3D'}
         onPress={onToggleTilt}
       >
         <Text style={styles.tilt}>{tiltMode === '3d' ? '2D' : '3D'}</Text>
       </RoundButton>
-      <RoundButton label="Zooma in" onPress={() => onZoom(1)}>
-        <Icon name="plus" />
-      </RoundButton>
-      <RoundButton label="Zooma ut" onPress={() => onZoom(-1)}>
-        <Icon name="minus" />
-      </RoundButton>
+      {slots >= 5 && (
+        <>
+          <RoundButton label="Zooma in" onPress={() => onZoom(1)}>
+            <Icon name="plus" />
+          </RoundButton>
+          <RoundButton label="Zooma ut" onPress={() => onZoom(-1)}>
+            <Icon name="minus" />
+          </RoundButton>
+        </>
+      )}
       {canRecenter && (
         <RoundButton label="Visa var jag är" onPress={onRecenter}>
           <Icon name="crosshairs-gps" />
@@ -64,12 +80,12 @@ export function MapControls(props: MapControlsProps) {
 }
 
 const styles = StyleSheet.create({
-  column: { gap: 10 },
+  column: { gap: GAP },
   button: {
     ...FLOATING,
-    width: 48,
-    height: 48,
-    borderRadius: 24,
+    width: BUTTON,
+    height: BUTTON,
+    borderRadius: BUTTON / 2,
     alignItems: 'center',
     justifyContent: 'center',
   },

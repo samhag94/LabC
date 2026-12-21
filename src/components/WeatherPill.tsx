@@ -1,10 +1,10 @@
-/** Weather right now, with a button that previews the other weather types. */
+/** Weather right now. A tap shows the next weather type on the map. */
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { WeatherCategory, WeatherSnapshot } from '../types/geo';
-import { COLORS, FLOATING } from './theme';
+import { COLORS } from './theme';
 
-const ICONS: Record<WeatherCategory, keyof typeof MaterialCommunityIcons.glyphMap> = {
+export const WEATHER_ICONS: Record<WeatherCategory, keyof typeof MaterialCommunityIcons.glyphMap> = {
   clear: 'weather-sunny',
   partly_cloudy: 'weather-partly-cloudy',
   cloudy: 'weather-cloudy',
@@ -19,61 +19,51 @@ const ICONS: Record<WeatherCategory, keyof typeof MaterialCommunityIcons.glyphMa
 export const formatTemperature = (celsius: number): string =>
   `${celsius.toFixed(1).replace('.', ',').replace('-', '−')}°`;
 
-interface WeatherPillProps {
+export interface WeatherPillProps {
   /** Null while loading. */
   weather: WeatherSnapshot | null;
-  /** `preview` is a made-up weather, `sample` the forecast bundled with the app. */
-  kind: 'live' | 'sample' | 'preview';
-  onPreviewNext: () => void;
+  /**
+   * `sample` is the forecast bundled with the app and `preview` a made-up weather.
+   * `demo` is made up too, but counts as real in the game.
+   */
+  kind: 'live' | 'sample' | 'preview' | 'demo';
+  onShowNext: () => void;
 }
 
-const SOURCE_TEXT = { live: 'SMHI', sample: 'Sparad prognos', preview: 'Förhandsvisning' };
+const SOURCE_TEXT = { live: 'SMHI', sample: 'Sparat', preview: 'Prov', demo: 'Demo' };
+const SOURCE_LABEL = { live: 'från SMHI', sample: 'sparad prognos', preview: 'förhandsvisning', demo: 'demoläge' };
 
-export function WeatherPill({ weather, kind, onPreviewNext }: WeatherPillProps) {
+export function WeatherPill({ weather, kind, onShowNext }: WeatherPillProps) {
+  if (!weather) return <Text style={styles.source}>Hämtar vädret …</Text>;
   return (
-    <View style={styles.pill}>
-      {weather ? (
-        <>
-          <MaterialCommunityIcons name={ICONS[weather.category]} size={28} color={COLORS.forest} />
-          <Text style={styles.temperature}>{formatTemperature(weather.temperature)}</Text>
-          <View style={styles.text}>
-            <Text style={styles.description} numberOfLines={1}>
-              {weather.description}
-            </Text>
-            <Text style={styles.source}>{SOURCE_TEXT[kind]}</Text>
-          </View>
-        </>
-      ) : (
-        <Text style={[styles.description, styles.text]}>Hämtar vädret …</Text>
-      )}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel="Prova nästa väder"
-        hitSlop={6}
-        onPress={onPreviewNext}
-        style={({ pressed }) => [styles.next, pressed && styles.pressed]}
-      >
-        <MaterialCommunityIcons name="weather-cloudy-arrow-right" size={24} color={COLORS.ink} />
-      </Pressable>
-    </View>
+    <Pressable
+      accessibilityRole="button"
+      accessibilityLabel={`Väder: ${weather.description}, ${formatTemperature(weather.temperature)}, ${SOURCE_LABEL[kind]}`}
+      accessibilityHint="Visar nästa väder på kartan"
+      hitSlop={{ top: 6, bottom: 10, left: 4, right: 8 }}
+      onPress={onShowNext}
+      style={({ pressed }) => [styles.pill, pressed && styles.pressed]}
+    >
+      <MaterialCommunityIcons name={WEATHER_ICONS[weather.category]} size={22} color={COLORS.forest} />
+      <View>
+        <Text style={styles.temperature}>{formatTemperature(weather.temperature)}</Text>
+        <Text style={styles.source}>{SOURCE_TEXT[kind]}</Text>
+      </View>
+    </Pressable>
   );
 }
 
 const styles = StyleSheet.create({
   pill: {
-    ...FLOATING,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    borderRadius: 28,
-    paddingLeft: 16,
-    paddingRight: 6,
-    minHeight: 56,
+    gap: 6,
+    minHeight: 36,
+    borderRadius: 18,
+    paddingHorizontal: 10,
+    backgroundColor: COLORS.parchmentDark,
   },
-  temperature: { fontSize: 22, fontWeight: '700', color: COLORS.ink },
-  text: { flexShrink: 1, flexGrow: 1 },
-  description: { fontSize: 15, color: COLORS.ink },
-  source: { fontSize: 12, color: COLORS.muted },
-  next: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
-  pressed: { backgroundColor: COLORS.parchmentDark },
+  pressed: { opacity: 0.7 },
+  temperature: { fontSize: 15, lineHeight: 17, fontWeight: '700', color: COLORS.ink },
+  source: { fontSize: 11, lineHeight: 13, color: COLORS.muted },
 });
