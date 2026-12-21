@@ -46,6 +46,10 @@ const CAMERA_MESSAGE_S = 0.12;
 /** After this long without touches the frame rate is halved to save battery. */
 const IDLE_AFTER_S = 4;
 
+/** Below this frame rate the map is drawn with fewer pixels. */
+const MIN_FPS = 42;
+const MIN_PIXEL_RATIO = 0.8;
+
 function send(message: MapToRNMessage): void {
   window.ReactNativeWebView?.postMessage(JSON.stringify(message));
 }
@@ -78,7 +82,7 @@ class MapEngine {
   private idle = 0;
   private skipped = false;
   private pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-  private slowFrames = 0;
+  private measured = 0;
   private frames = 0;
 
   constructor(canvas: HTMLCanvasElement, labelRoot: HTMLElement) {
@@ -271,15 +275,18 @@ class MapEngine {
 
   /** Lowers the resolution step by step if the phone cannot keep up. */
   private adaptQuality(dt: number): void {
-    if (dt <= 0 || dt > 0.25) return;
+    // Longer gaps are pauses, not slow frames.
+    if (dt <= 0 || dt > 1) return;
+    this.measured += dt;
     this.frames++;
-    if (dt > 1 / 38) this.slowFrames++;
-    if (this.frames < 90) return;
-    if (this.slowFrames > 45 && this.pixelRatio > 1) {
-      this.pixelRatio = Math.max(1, this.pixelRatio - 0.35);
+    if (this.measured < 1.5) return;
+    const fps = this.frames / this.measured;
+    if (fps < MIN_FPS && this.pixelRatio > MIN_PIXEL_RATIO) {
+      const step = fps < MIN_FPS / 2 ? 0.6 : 0.8;
+      this.pixelRatio = Math.max(MIN_PIXEL_RATIO, this.pixelRatio * step);
       this.resize();
     }
-    this.frames = this.slowFrames = 0;
+    this.frames = this.measured = 0;
   }
 
   private renderFrame(dt: number): void {

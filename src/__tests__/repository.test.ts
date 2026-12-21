@@ -9,6 +9,7 @@ import trails from '../data/fallback/trails.json';
 import type { Monument } from '../types/geo';
 import { bboxOf, bboxIntersects, isInBBox } from '../utils/coordinates';
 import type { Position } from '../types/geo';
+import osmTrailsFixture from './fixtures/osmTrails.json';
 import overpass from './fixtures/overpass.json';
 import smhi from './fixtures/smhi.json';
 import { mockFetch } from './mockFetch';
@@ -82,6 +83,7 @@ describe('dataRepository', () => {
       repository.getNatureReserves(),
       repository.getTrails(),
       repository.getFirepits(),
+      repository.getLakes(),
     ]);
     results.forEach((result) => {
       expect(result.source).toBe('fallback');
@@ -90,6 +92,15 @@ describe('dataRepository', () => {
     const weather = await repository.getWeather();
     expect(weather.source).toBe('fallback');
     expect(weather.data.description).toEqual(expect.any(String));
+  });
+
+  it('merges both trail sources and reports the least fresh one', async () => {
+    mockFetch((url) => (url.includes('overpass') ? osmTrailsFixture : { status: 503 }));
+    const { data, source, error } = await repository.getTrails();
+    expect(new Set(data.map((trail) => trail.source))).toEqual(new Set(['naturvardsverket', 'openstreetmap']));
+    expect(data.map(({ name }) => name)).toContain('Gömmarrundan');
+    expect(source).toBe('fallback');
+    expect(error).toContain('503');
   });
 
   it('serves live data and caches it', async () => {
