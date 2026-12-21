@@ -1,0 +1,155 @@
+{
+ "result": {
+  "totalHits": 4,
+  "records": {
+   "record": [
+    {
+     "pres:item": {
+      "pres:image": {
+       "pres:mediaLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+       "pres:copyright": "Norrman, Jan",
+       "pres:mediaLicense": "http://kulturarvsdata.se/resurser/license#by",
+       "pres:motive": "Huddinge 73:1",
+       "pres:byline": "Norrman, Jan",
+       "pres:src": [
+        {
+         "type": "highres",
+         "content": "https://pub.raa.se/dokumentation/69a88529-7753-4b81-b73b-ec8070040e52/visning/1"
+        },
+        {
+         "type": "thumbnail",
+         "content": "https://pub.raa.se/dokumentation/69a88529-7753-4b81-b73b-ec8070040e52/visning/1/miniatyr"
+        }
+       ]
+      },
+      "pres:dataQuality": "http://kulturarvsdata.se/resurser/DataQuality#raw",
+      "pres:id": "KMB_16000700011679_ND940612_004",
+      "pres:service": "arkiv-bilder",
+      "pres:tag": [
+       "Flygbilder",
+       "Naturreservat",
+       "Fornborg",
+       "Bruksmiljö",
+       "Befästningsanläggningar",
+       "Fornminnen",
+       "Miljöer",
+       "Arkeologi"
+      ],
+      "pres:description": "Beskrivning: Sågen och byn Bruket i Strömdalen. Över bildens mitt fornborg RAÄnr Huddinge 73:1-2 vid sjön Ådran. Bilden är tagen mot (väderstreck): SV\n Fotosyfte: Flygbildsdokumentation",
+      "pres:context": {
+       "pres:nameLabel": "Norrman, Jan",
+       "pres:placeLabel": "Land: Sverige; Län: Stockholm; Kommun: Huddinge; Landskap: Södermanland; Socken: Huddinge",
+       "pres:timeLabel": "1994-06-12 00:00:00 - 1994-06-12 00:00:00"
+      },
+      "pres:entityUri": "http://kulturarvsdata.se/raa/dokumentation/69a88529-7753-4b81-b73b-ec8070040e52",
+      "pres:references": "",
+      "pres:version": 1.11,
+      "xmlns:pres": "http://kulturarvsdata.se/presentation#",
+      "pres:organization": "Riksantikvarieämbetet",
+      "pres:idLabel": "KMB_16000700011679_ND940612_004",
+      "pres:itemLabel": "Huddinge 73:1",
+      "pres:type": "Foto",
+      "pres:representations": {
+       "pres:representation": [
+        {
+         "format": "HTML",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/html/69a88529-7753-4b81-b73b-ec8070040e52"
+        },
+        {
+         "format": "RDF",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/rdf/69a88529-7753-4b81-b73b-ec8070040e52"
+        },
+        {
+         "format": "presentation",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/xml/69a88529-7753-4b81-b73b-ec8070040e52"
+        }
+       ]
+      },
+      "pres:organizationShort": "RAÄ"
+     },
+     "rel:score": {
+      "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+      "content": 6.8578997
+     }
+    },
+    {
+     "pres:item": {
+      "pres:image": {
+       "pres:mediaLicenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+       "pres:copyright": "Norrman, Jan",
+       "pres:mediaLicense": "http://kulturarvsdata.se/resurser/license#by",
+       "pres:motive": "Huddinge 73:1",
+       "pres:byline": "Norrman, Jan",
+       "pres:src": [
+        {
+         "type": "highres",
+         "content": "https://pub.raa.se/dokumentation/d9e4c180-73ff-44e0-8b86-fb7a830d1351/visning/1"
+        },
+        {
+         "type": "thumbnail",
+         "content": "https://pub.raa.se/dokumentation/d9e4c180-73ff-44e0-8b86-fb7a830d1351/visning/1/miniatyr"
+        }
+       ]
+      },
+      "pres:dataQuality": "http://kulturarvsdata.se/resurser/DataQuality#raw",
+      "pres:id": "KMB_16000700011680_ND940612_005",
+      "pres:service": "arkiv-bilder",
+      "pres:tag": [
+       "Flygbilder",
+       "Naturreservat",
+       "Bruksmiljö",
+       "Fornborg",
+       "Miljöer",
+       "Befästningsanläggningar",
+       "Fornminnen",
+       "Arkeologi"
+      ],
+      "pres:description": "Beskrivning: Sågen och byn Bruket i Strömdalen. Över bildens mitt fornborg RAÄnr Huddinge 73:1-2 vid sjön Ådran. Bilden är tagen mot (väderstreck): SV\n Fotosyfte: Flygbildsdokumentation",
+      "pres:context": {
+       "pres:nameLabel": "Norrman, Jan",
+       "pres:placeLabel": "Land: Sverige; Län: Stockholm; Kommun: Huddinge; Landskap: Södermanland; Socken: Huddinge",
+       "pres:timeLabel": "1994-06-12 00:00:00 - 1994-06-12 00:00:00"
+      },
+      "pres:entityUri": "http://kulturarvsdata.se/raa/dokumentation/d9e4c180-73ff-44e0-8b86-fb7a830d1351",
+      "pres:references": "",
+      "pres:version": 1.11,
+      "xmlns:pres": "http://kulturarvsdata.se/presentation#",
+      "pres:organization": "Riksantikvarieämbetet",
+      "pres:idLabel": "KMB_16000700011680_ND940612_005",
+      "pres:itemLabel": "Huddinge 73:1",
+      "pres:type": "Foto",
+      "pres:representations": {
+       "pres:representation": [
+        {
+         "format": "HTML",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/html/d9e4c180-73ff-44e0-8b86-fb7a830d1351"
+        },
+        {
+         "format": "RDF",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/rdf/d9e4c180-73ff-44e0-8b86-fb7a830d1351"
+        },
+        {
+         "format": "presentation",
+         "content": "http://kulturarvsdata.se/raa/dokumentation/xml/d9e4c180-73ff-44e0-8b86-fb7a830d1351"
+        }
+       ]
+      },
+      "pres:organizationShort": "RAÄ"
+     },
+     "rel:score": {
+      "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+      "content": 6.8578997
+     }
+    }
+   ]
+  },
+  "echo": {
+   "method": "search",
+   "hitsPerPage": 2,
+   "recordSchema": "presentation",
+   "startRecord": 1,
+   "query": "itemLabel=\"Huddinge 73:1\" and thumbnailExists=j"
+  },
+  "version": 1
+ }
+}

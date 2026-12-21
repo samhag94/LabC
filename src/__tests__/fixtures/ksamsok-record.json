@@ -1,0 +1,393 @@
+{
+ "@graph": [
+  {
+   "@id": "_:b90cb58c59f12435b1f7fa071fa1eee9",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "10I4e SV, FMR registerkarta"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: kartmaterial"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:4dc44286e186b377ea51254bce94544d",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Ej skadad"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Skadestatus"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:1536f4b21d1f9ef767dec62c3e597bf3",
+   "ksam:spec": {
+    "@language": "sv",
+    "@value": "Bekräftad i fält"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Aktualitetsstatus"
+   },
+   "@type": "ksam:ItemSpecification"
+  },
+  {
+   "@id": "_:745e3b514b6ea47a2375b4009c60566a",
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "RAÄ-nummer"
+   },
+   "ksam:number": {
+    "@language": "sv",
+    "@value": "Huddinge 24:1"
+   },
+   "@type": "ksam:ItemNumber"
+  },
+  {
+   "@id": "_:e9be295bccb9049ed2cd204930e51876",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Schnell, I: Huddinge sn under förhistorisk tid. 1935."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:5575476a367da21f8c328e48e6969fc4",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Södermanlands runskrifter, nr 300, s. 275."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:eda915b6ff9cd59da5d048b5ede71f72",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Ahnlund, M: Stockholms Historia, s. 49. 1953."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:86d7000e02418507f9af172680fbc473",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Ej undersökt"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Undersökningsstatus"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:4cbc2ffa1c7d9b1c7bb3d6fbabb2b724",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Kulturminnen, Huddinge, nr 407."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:24843cea671b5f2aad4091b0f2a51c84",
+   "ksam:spec": {
+    "@language": "sv",
+    "@value": "Fornlämning"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Antikvarisk bedömning"
+   },
+   "@type": "ksam:ItemSpecification"
+  },
+  {
+   "@id": "http://kulturarvsdata.se/raa/lamning/805fc56d-0498-4da7-b177-07d173515bc3",
+   "ksam:serviceName": "kmr_lamningar",
+   "ksam:serviceOrganization": {
+    "@language": "sv",
+    "@value": "RAÄ"
+   },
+   "ksam:itemSpecification": [
+    {
+     "@id": "_:24843cea671b5f2aad4091b0f2a51c84"
+    },
+    {
+     "@id": "_:1536f4b21d1f9ef767dec62c3e597bf3"
+    }
+   ],
+   "ksam:itemDescription": [
+    {
+     "@id": "_:e9be295bccb9049ed2cd204930e51876"
+    },
+    {
+     "@id": "_:cda8ff715a8fca37a85bb3f278d50f75"
+    },
+    {
+     "@id": "_:86d7000e02418507f9af172680fbc473"
+    },
+    {
+     "@id": "_:eda915b6ff9cd59da5d048b5ede71f72"
+    },
+    {
+     "@id": "_:c19e011d1f9cb23be24fbbf3377247e3"
+    },
+    {
+     "@id": "_:33920cd8060130598d5fe3ee1b8e67f7"
+    },
+    {
+     "@id": "_:5575476a367da21f8c328e48e6969fc4"
+    },
+    {
+     "@id": "_:99b6c7aaa3b6c0a0f4aa3de87d905bd0"
+    },
+    {
+     "@id": "_:4cbc2ffa1c7d9b1c7bb3d6fbabb2b724"
+    },
+    {
+     "@id": "_:5c7c1756a9d64bfc5a9731c74bb13587"
+    },
+    {
+     "@id": "_:4dc44286e186b377ea51254bce94544d"
+    },
+    {
+     "@id": "_:9efc907cf363598392f26505b24c5411"
+    },
+    {
+     "@id": "_:b90cb58c59f12435b1f7fa071fa1eee9"
+    }
+   ],
+   "ksam:buildDate": "2026-12-19",
+   "ksam:itemName": {
+    "@id": "_:cc88372273f4bd1f802d1564c51dcd09"
+   },
+   "ksam:dataQuality": {
+    "@id": "http://kulturarvsdata.se/resurser/DataQuality#raw"
+   },
+   "@type": "ksam:Entity",
+   "dcterms:replaces": {
+    "@id": "http://kulturarvsdata.se/raa/fmi/10003000240001"
+   },
+   "ksam:itemType": {
+    "@id": "http://kulturarvsdata.se/resurser/EntityType#monument"
+   },
+   "ksam:url": "https://app.raa.se/open/fornsok/lamning/805fc56d-0498-4da7-b177-07d173515bc3",
+   "ksam:lastChangedDate": "2018-08-27",
+   "ksam:mediaType": "text/plain",
+   "ksam:subject": [
+    {
+     "@id": "http://kulturarvsdata.se/resurser/Subject#site"
+    },
+    {
+     "@id": "http://kulturarvsdata.se/resurser/Subject#archaeology"
+    }
+   ],
+   "ksam:presentation": {
+    "@value": "<pres:item xmlns:pres=\"http://kulturarvsdata.se/presentation#\"><georss:where xmlns:georss=\"http://www.georss.org/georss\"><gml:Point xmlns:gml=\"http://www.opengis.net/gml\" srsName=\"EPSG:4326\"><gml:coordinates cs=\",\" decimal=\".\" ts=\" \">17.914611074252086,59.23471719892303</gml:coordinates></gml:Point></georss:where><pres:buildDate>2026-12-19</pres:buildDate><pres:context><pres:event>Belägen</pres:event><pres:placeLabel>Sverige, Stockholm, Huddinge, Södermanland, Huddinge</pres:placeLabel></pres:context><pres:dataQuality>http://kulturarvsdata.se/resurser/DataQuality#raw</pres:dataQuality><pres:description>Runristning, i berghäll. Hällen lutar ca 30º. Ristningen vetter åt N, är 1 m hög, 0,9 m br och ligger ca 0,6 m ovan marken. Den är anbragt i en cirkelformig slinga, ca 10 cm br. I slingans övre inre kant finns ett enkelt kors.\n\nTolkning av texten: \"Sverker lät göra bron efter Ärengunn, (sin) moder goda\". \n\nUpptäckt 1928. Uppmålad 1934, imålningen delvis bortfrätt. Över hällen rinner en källåder. Skyltad av Huddinge Hembygdsförening.</pres:description><pres:entityUri>http://kulturarvsdata.se/raa/lamning/805fc56d-0498-4da7-b177-07d173515bc3</pres:entityUri><pres:id>805fc56d-0498-4da7-b177-07d173515bc3</pres:id><pres:idLabel>L2016:837</pres:idLabel><pres:itemLabel>Runristning</pres:itemLabel><pres:organization>Riksantikvarieämbetet</pres:organization><pres:organizationShort>RAÄ</pres:organizationShort><pres:references></pres:references><pres:representations><pres:representation format=\"HTML\">http://kulturarvsdata.se/raa/lamning/HTML/805fc56d-0498-4da7-b177-07d173515bc3</pres:representation><pres:representation format=\"presentation\">http://kulturarvsdata.se/raa/lamning/XML/805fc56d-0498-4da7-b177-07d173515bc3</pres:representation><pres:representation format=\"RDF\">http://kulturarvsdata.se/raa/lamning/RDF/805fc56d-0498-4da7-b177-07d173515bc3</pres:representation></pres:representations><pres:service>kmr_lamningar</pres:service><pres:type>Kulturlämning</pres:type><pres:version>1.11</pres:version></pres:item>",
+    "@type": "rdf:XMLLiteral"
+   },
+   "ksam:itemSuperType": {
+    "@id": "http://kulturarvsdata.se/resurser/EntitySuperType#object"
+   },
+   "ksam:itemLicense": {
+    "@id": "http://kulturarvsdata.se/resurser/license#cc0"
+   },
+   "ksam:itemClassName": {
+    "@language": "sv",
+    "@value": "Runristning"
+   },
+   "ksam:itemNumber": [
+    {
+     "@id": "_:745e3b514b6ea47a2375b4009c60566a"
+    },
+    {
+     "@id": "_:5f11705c710f51aa00c376a9943f8bb3"
+    }
+   ],
+   "ksam:itemLicenseUrl": {
+    "@id": "http://creativecommons.org/publicdomain/zero/1.0/"
+   },
+   "ksam:itemLabel": {
+    "@language": "sv",
+    "@value": "Runristning"
+   },
+   "ksam:serviceOrganizationFull": "Riksantikvarieämbetet",
+   "ksam:context": {
+    "@id": "_:e217b55c4f06a694f8ddad98c0a99f74"
+   },
+   "ksam:ksamsokVersion": "1.11"
+  },
+  {
+   "@id": "_:cda8ff715a8fca37a85bb3f278d50f75",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Runristning, i berghäll. Hällen lutar ca 30º. Ristningen vetter åt N, är 1 m hög, 0,9 m br och ligger ca 0,6 m ovan marken. Den är anbragt i en cirkelformig slinga, ca 10 cm br. I slingans övre inre kant finns ett enkelt kors.\n\nTolkning av texten: \"Sverker lät göra bron efter Ärengunn, (sin) moder goda\". \n\nUpptäckt 1928. Uppmålad 1934, imålningen delvis bortfrätt. Över hällen rinner en källåder. Skyltad av Huddinge Hembygdsförening."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Beskrivning"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:c19e011d1f9cb23be24fbbf3377247e3",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Synlig ovan mark"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Placering"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:cc88372273f4bd1f802d1564c51dcd09",
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Lämningstyp"
+   },
+   "ksam:name": {
+    "@language": "sv",
+    "@value": "Runristning"
+   },
+   "@type": "ksam:ItemName"
+  },
+  {
+   "@id": "_:33920cd8060130598d5fe3ee1b8e67f7",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "DN-SV. 28/4 1976."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:99b6c7aaa3b6c0a0f4aa3de87d905bd0",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "DN-Syd. 21/1 1970."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Referens: skriftlig källa"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:5c7c1756a9d64bfc5a9731c74bb13587",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Berghäll, vid foten av bergshöjd. Åkerkant"
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Terräng"
+   },
+   "@type": "ksam:ItemDescription"
+  },
+  {
+   "@id": "_:5f11705c710f51aa00c376a9943f8bb3",
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Lämningsnummer"
+   },
+   "ksam:number": {
+    "@language": "sv",
+    "@value": "L2016:837"
+   },
+   "@type": "ksam:ItemNumber"
+  },
+  {
+   "@id": "_:e217b55c4f06a694f8ddad98c0a99f74",
+   "ksam:contextSuperType": {
+    "@id": "http://kulturarvsdata.se/resurser/ContextSuperType#create"
+   },
+   "ksam:coordinates": {
+    "@value": "<gml:MultiPoint xmlns:gml=\"http://www.opengis.net/gml\" srsName=\"EPSG:4326\"><gml:pointMember><gml:Point><gml:coordinates cs=\",\" decimal=\".\" ts=\" \">17.914611074252086,59.23471719892303</gml:coordinates></gml:Point></gml:pointMember></gml:MultiPoint>",
+    "@type": "rdf:XMLLiteral"
+   },
+   "ksam:province": {
+    "@id": "http://kulturarvsdata.se/resurser/aukt/geo/province#Sö"
+   },
+   "ksam:parish": {
+    "@id": "http://kulturarvsdata.se/resurser/aukt/geo/parish#30"
+   },
+   "ksam:provinceName": {
+    "@language": "sv",
+    "@value": "Södermanland"
+   },
+   "ksam:municipality": {
+    "@id": "http://kulturarvsdata.se/resurser/aukt/geo/municipality#0126"
+   },
+   "ksam:municipalityName": {
+    "@language": "sv",
+    "@value": "Huddinge"
+   },
+   "ksam:county": {
+    "@id": "http://kulturarvsdata.se/resurser/aukt/geo/county#01"
+   },
+   "@type": "ksam:Context",
+   "ksam:contextLabel": {
+    "@language": "sv",
+    "@value": "Belägen"
+   },
+   "ksam:countyName": {
+    "@language": "sv",
+    "@value": "Stockholm"
+   },
+   "ksam:contextType": {
+    "@id": "http://kulturarvsdata.se/resurser/ContextType#produce"
+   },
+   "ksam:parishName": {
+    "@language": "sv",
+    "@value": "Huddinge"
+   }
+  },
+  {
+   "@id": "_:9efc907cf363598392f26505b24c5411",
+   "ksam:desc": {
+    "@language": "sv",
+    "@value": "Ca 1 m S om dikeskant. Ca 25 m Ö om väg (Gamla Tullingevägen)."
+   },
+   "ksam:type": {
+    "@language": "sv",
+    "@value": "Orientering"
+   },
+   "@type": "ksam:ItemDescription"
+  }
+ ],
+ "@context": {
+  "pres": "http://kulturarvsdata.se/presentation#",
+  "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+  "owl": "http://www.w3.org/2002/07/owl#",
+  "ksam": "http://kulturarvsdata.se/ksamsok#",
+  "gml": "http://www.opengis.net/gml",
+  "georss": "http://www.georss.org/georss",
+  "dcterms": "http://purl.org/dc/terms/",
+  "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+  "dc": "http://purl.org/dc/elements/1.1/"
+ }
+}

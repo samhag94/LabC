@@ -1,0 +1,425 @@
+{
+ "fields": {
+  "result": {
+   "totalHits": 3,
+   "records": {
+    "record": [
+     {
+      "field": [
+       {
+        "name": "itemId",
+        "content": "http://kulturarvsdata.se/raa/lamning/805fc56d-0498-4da7-b177-07d173515bc3"
+       },
+       {
+        "name": "itemLabel",
+        "content": "Runristning"
+       },
+       {
+        "name": "itemName",
+        "content": "Runristning"
+       },
+       {
+        "name": "itemNumber",
+        "content": "L2016:837"
+       },
+       {
+        "name": "itemNumber",
+        "content": "Huddinge 24:1"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Bekräftad i fält"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Fornlämning"
+       },
+       {
+        "name": "url",
+        "content": "https://app.raa.se/open/fornsok/lamning/805fc56d-0498-4da7-b177-07d173515bc3"
+       },
+       {
+        "name": "lon",
+        "content": 17.914611074252086
+       },
+       {
+        "name": "lat",
+        "content": 59.23471719892303
+       }
+      ],
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     },
+     {
+      "field": [
+       {
+        "name": "itemId",
+        "content": "http://kulturarvsdata.se/raa/lamning/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f"
+       },
+       {
+        "name": "itemLabel",
+        "content": "Gravfält"
+       },
+       {
+        "name": "itemName",
+        "content": "Gravfält"
+       },
+       {
+        "name": "itemNumber",
+        "content": "L2022:9173"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Bekräftad i fält"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Fornlämning"
+       },
+       {
+        "name": "url",
+        "content": "https://app.raa.se/open/fornsok/lamning/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f"
+       },
+       {
+        "name": "lon",
+        "content": 18.037733915630415
+       },
+       {
+        "name": "lat",
+        "content": 59.178278261881935
+       }
+      ],
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     },
+     {
+      "field": [
+       {
+        "name": "itemId",
+        "content": "http://kulturarvsdata.se/raa/lamning/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2"
+       },
+       {
+        "name": "itemLabel",
+        "content": "Vårdkasen, Vårdkase"
+       },
+       {
+        "name": "itemName",
+        "content": "Vårdkase"
+       },
+       {
+        "name": "itemNumber",
+        "content": "Huddinge 221:1"
+       },
+       {
+        "name": "itemNumber",
+        "content": "L2017:9837"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Fornlämning"
+       },
+       {
+        "name": "itemSpecification",
+        "content": "Bekräftad i fält"
+       },
+       {
+        "name": "url",
+        "content": "https://app.raa.se/open/fornsok/lamning/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2"
+       },
+       {
+        "name": "lon",
+        "content": 17.954910868339315
+       },
+       {
+        "name": "lat",
+        "content": 59.22894931823943
+       }
+      ],
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     }
+    ]
+   },
+   "echo": {
+    "method": "search",
+    "hitsPerPage": 50,
+    "recordSchema": "xml",
+    "startRecord": 1,
+    "query": "itemType=\"Kulturlämning\" and serviceName=kmr_lamningar and (itemNumber=\"L2016:837\" or itemNumber=\"L2017:9837\" or itemNumber=\"L2022:9173\")",
+    "fields": [
+     "itemId",
+     "itemLabel",
+     "itemName",
+     "itemNumber",
+     "itemSpecification",
+     "url",
+     "lon",
+     "lat"
+    ]
+   },
+   "version": 1
+  }
+ },
+ "presentation": {
+  "result": {
+   "totalHits": 3,
+   "records": {
+    "record": [
+     {
+      "pres:item": {
+       "pres:dataQuality": "http://kulturarvsdata.se/resurser/DataQuality#raw",
+       "pres:id": "805fc56d-0498-4da7-b177-07d173515bc3",
+       "pres:service": "kmr_lamningar",
+       "pres:description": "Runristning, i berghäll. Hällen lutar ca 30º. Ristningen vetter åt N, är 1 m hög, 0,9 m br och ligger ca 0,6 m ovan marken. Den är anbragt i en cirkelformig slinga, ca 10 cm br. I slingans övre inre kant finns ett enkelt kors.\n\nTolkning av texten: \"Sverker lät göra bron efter Ärengunn, (sin) moder goda\". \n\nUpptäckt 1928. Uppmålad 1934, imålningen delvis bortfrätt. Över hällen rinner en källåder. Skyltad av Huddinge Hembygdsförening.",
+       "pres:context": {
+        "pres:placeLabel": "Sverige, Stockholm, Huddinge, Södermanland, Huddinge",
+        "pres:event": "Belägen"
+       },
+       "pres:entityUri": "http://kulturarvsdata.se/raa/lamning/805fc56d-0498-4da7-b177-07d173515bc3",
+       "pres:references": "",
+       "pres:version": 1.11,
+       "xmlns:pres": "http://kulturarvsdata.se/presentation#",
+       "pres:organization": "Riksantikvarieämbetet",
+       "pres:idLabel": "L2016:837",
+       "pres:itemLabel": "Runristning",
+       "pres:type": "Kulturlämning",
+       "pres:buildDate": "2026-12-19",
+       "pres:representations": {
+        "pres:representation": [
+         {
+          "format": "HTML",
+          "content": "http://kulturarvsdata.se/raa/lamning/HTML/805fc56d-0498-4da7-b177-07d173515bc3"
+         },
+         {
+          "format": "presentation",
+          "content": "http://kulturarvsdata.se/raa/lamning/XML/805fc56d-0498-4da7-b177-07d173515bc3"
+         },
+         {
+          "format": "RDF",
+          "content": "http://kulturarvsdata.se/raa/lamning/RDF/805fc56d-0498-4da7-b177-07d173515bc3"
+         }
+        ]
+       },
+       "georss:where": {
+        "gml:Point": {
+         "srsName": "EPSG:4326",
+         "xmlns:gml": "http://www.opengis.net/gml",
+         "gml:coordinates": {
+          "cs": ",",
+          "decimal": ".",
+          "content": "17.914611074252086,59.23471719892303",
+          "ts": " "
+         }
+        },
+        "xmlns:georss": "http://www.georss.org/georss"
+       },
+       "pres:organizationShort": "RAÄ"
+      },
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     },
+     {
+      "pres:item": {
+       "pres:dataQuality": "http://kulturarvsdata.se/resurser/DataQuality#raw",
+       "pres:id": "8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f",
+       "pres:service": "kmr_lamningar",
+       "pres:description": "Gravfält, 68x30 m (Ö-V) bestående av 5 fornlämningar. De utgörs av 4 runda stensättningar och 1 rest sten. De runda stensättningarna är 4-9 m diam och 0,2-0,4 m h. Tre har övermossad fyllning av 0,2-0,6 m st stenar. Grop i mitten eller försänkt mittparti, 1-2,5 m diam och 0,1-0,2 m dj. De två största stensättningarna har kantkedja, 0,2-0,3 m h av 0,3-0,8 m st stenar. Den tydligaste stensättningen har invid kantkedjan i S en liggande sten, 0,7 m l, 0,4 m br och 0,2 m tj. En övertorvad stensättning är skadad och närmast oval, 4x3 m (N-S) och 0,3 m h. Rest sten, 1 m h, 0,3-0,5 m tj och 0,3-0,8 m br. Intill och Ö är grop, 1,5 m diam och 0,3 m dj. Belägen i V intill den minsta stensättningen. Fornlämningarna är grupperade med rest sten och den minsta stensättningen i V och de övriga i Ö. Mellan dessa är antydan till fossil åker, möjligen bassängåker(?), ca 30-40 m diam och intill 0,1-0,2 m dj.",
+       "pres:context": {
+        "pres:placeLabel": "Sverige, Stockholm, Huddinge, Södermanland, Huddinge",
+        "pres:event": "Belägen"
+       },
+       "pres:entityUri": "http://kulturarvsdata.se/raa/lamning/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f",
+       "pres:references": "",
+       "pres:version": 1.11,
+       "xmlns:pres": "http://kulturarvsdata.se/presentation#",
+       "pres:organization": "Riksantikvarieämbetet",
+       "pres:idLabel": "L2022:9173",
+       "pres:itemLabel": "Gravfält",
+       "pres:type": "Kulturlämning",
+       "pres:buildDate": "2026-12-19",
+       "pres:representations": {
+        "pres:representation": [
+         {
+          "format": "HTML",
+          "content": "http://kulturarvsdata.se/raa/lamning/HTML/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f"
+         },
+         {
+          "format": "presentation",
+          "content": "http://kulturarvsdata.se/raa/lamning/XML/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f"
+         },
+         {
+          "format": "RDF",
+          "content": "http://kulturarvsdata.se/raa/lamning/RDF/8ee05f1d-76c5-49d3-bbb4-7e318b37eb9f"
+         }
+        ]
+       },
+       "georss:where": {
+        "gml:Point": {
+         "srsName": "EPSG:4326",
+         "xmlns:gml": "http://www.opengis.net/gml",
+         "gml:coordinates": {
+          "cs": ",",
+          "decimal": ".",
+          "content": "18.037733915630415,59.178278261881935",
+          "ts": " "
+         }
+        },
+        "xmlns:georss": "http://www.georss.org/georss"
+       },
+       "pres:organizationShort": "RAÄ"
+      },
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     },
+     {
+      "pres:item": {
+       "pres:dataQuality": "http://kulturarvsdata.se/resurser/DataQuality#raw",
+       "pres:id": "5b87dba3-5731-4dc5-99f7-84a4d00ca0d2",
+       "pres:service": "kmr_lamningar",
+       "pres:tag": "Vårdkasen",
+       "pres:description": "Vårdkase, latsen för inom på fotokartan markerat område ca 6 mdiam är berget kraftigt eldpåverkat och vittringsskadat. T Beskrivningen är inte kvalitetssäkrad. Information kan saknas, vara felaktig eller inaktuell. Se även Inventeringsbok.",
+       "pres:context": {
+        "pres:placeLabel": "Sverige, Stockholm, Huddinge, Södermanland, Huddinge",
+        "pres:event": "Belägen"
+       },
+       "pres:entityUri": "http://kulturarvsdata.se/raa/lamning/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2",
+       "pres:references": "",
+       "pres:version": 1.11,
+       "xmlns:pres": "http://kulturarvsdata.se/presentation#",
+       "pres:organization": "Riksantikvarieämbetet",
+       "pres:idLabel": "L2017:9837",
+       "pres:itemLabel": "Vårdkasen, Vårdkase",
+       "pres:type": "Kulturlämning",
+       "pres:buildDate": "2026-12-19",
+       "pres:representations": {
+        "pres:representation": [
+         {
+          "format": "HTML",
+          "content": "http://kulturarvsdata.se/raa/lamning/HTML/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2"
+         },
+         {
+          "format": "presentation",
+          "content": "http://kulturarvsdata.se/raa/lamning/XML/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2"
+         },
+         {
+          "format": "RDF",
+          "content": "http://kulturarvsdata.se/raa/lamning/RDF/5b87dba3-5731-4dc5-99f7-84a4d00ca0d2"
+         }
+        ]
+       },
+       "georss:where": {
+        "gml:Point": {
+         "srsName": "EPSG:4326",
+         "xmlns:gml": "http://www.opengis.net/gml",
+         "gml:coordinates": {
+          "cs": ",",
+          "decimal": ".",
+          "content": "17.954910868339315,59.22894931823943",
+          "ts": " "
+         }
+        },
+        "xmlns:georss": "http://www.georss.org/georss"
+       },
+       "pres:organizationShort": "RAÄ"
+      },
+      "rel:score": {
+       "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+       "content": 11.546655
+      }
+     }
+    ]
+   },
+   "echo": {
+    "method": "search",
+    "hitsPerPage": 50,
+    "recordSchema": "presentation",
+    "startRecord": 1,
+    "query": "itemType=\"Kulturlämning\" and serviceName=kmr_lamningar and (itemNumber=\"L2016:837\" or itemNumber=\"L2017:9837\" or itemNumber=\"L2022:9173\")"
+   },
+   "version": 1
+  }
+ },
+ "excluded": {
+  "result": {
+   "totalHits": 15,
+   "records": {
+    "record": {
+     "field": [
+      {
+       "name": "itemId",
+       "content": "http://kulturarvsdata.se/raa/lamning/89fef88d-9b6d-451c-a115-dbf479c4d064"
+      },
+      {
+       "name": "itemLabel",
+       "content": "Militär anläggning övrig"
+      },
+      {
+       "name": "itemName",
+       "content": "Militär anläggning övrig"
+      },
+      {
+       "name": "itemNumber",
+       "content": "L2013:3102"
+      },
+      {
+       "name": "itemNumber",
+       "content": "Huddinge 485"
+      },
+      {
+       "name": "itemSpecification",
+       "content": "Överförd till annan lämning"
+      },
+      {
+       "name": "itemSpecification",
+       "content": "Ingen antikvarisk bedömning"
+      },
+      {
+       "name": "url",
+       "content": "https://app.raa.se/open/fornsok/lamning/89fef88d-9b6d-451c-a115-dbf479c4d064"
+      },
+      {
+       "name": "lon",
+       "content": 18.02374809155288
+      },
+      {
+       "name": "lat",
+       "content": 59.24847629227194
+      }
+     ],
+     "rel:score": {
+      "xmlns:rel": "info:srw/extension/2/relevancy-1.0",
+      "content": 8.362072
+     }
+    }
+   },
+   "echo": {
+    "method": "search",
+    "hitsPerPage": 1,
+    "recordSchema": "xml",
+    "startRecord": 1,
+    "query": "itemType=\"Kulturlämning\" and municipalityName=Huddinge and itemSpecification=\"Överförd till annan lämning\"",
+    "fields": [
+     "itemId",
+     "itemLabel",
+     "itemName",
+     "itemNumber",
+     "itemSpecification",
+     "url",
+     "lon",
+     "lat"
+    ]
+   },
+   "version": 1
+  }
+ }
+}

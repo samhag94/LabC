@@ -1,0 +1,83 @@
+{
+ "areas": [
+  {
+   "id": "2000018",
+   "beslutsstatus": "Gällande",
+   "namn": "Gömsta äng",
+   "skyddstyp": "Naturreservat",
+   "lanAsText": "Stockholms Län",
+   "kommunerAsText": "Huddinge",
+   "beslutstyp": "Beslut om bildande av Naturreservat",
+   "beslutsdatum": -116125200000,
+   "ursprBeslutsdatum": -116125200000,
+   "gallandedatum": -113706000000,
+   "iucnKategori": "Ia, Strikt naturreservat (Strict Nature Reserve)",
+   "forvaltare": "Huddinge kommun",
+   "areaHa": 3.64,
+   "landareaHa": 3.64,
+   "vattenareaHa": 0,
+   "skogAreaHa": 2.91,
+   "beslutsmyndighet": "Länsstyrelse",
+   "beskrivning": null,
+   "ikrafttradandedatumForeskrifter": null,
+   "provningsmyndighetTillstand": null,
+   "provningsmyndighetDispens": null,
+   "tillsynsmyndighet": null,
+   "atom.link": []
+  },
+  {
+   "id": "2003072",
+   "beslutsstatus": "Gällande",
+   "namn": "Ågestasjön",
+   "skyddstyp": "Djur- och växtskyddsområde",
+   "lanAsText": "Stockholms Län",
+   "kommunerAsText": "Huddinge",
+   "beslutstyp": "Beslut om bildande av Djur- och växtskyddsområde",
+   "beslutsdatum": 196470000000,
+   "ursprBeslutsdatum": 196470000000,
+   "gallandedatum": 196470000000,
+   "iucnKategori": "0, Områden som ej kan klassificeras enligt IUCN: s system.",
+   "forvaltare": "Länsstyrelsen i Stockholms län",
+   "areaHa": 88.07,
+   "landareaHa": 39.15,
+   "vattenareaHa": 48.92,
+   "skogAreaHa": 1.67,
+   "beslutsmyndighet": "Länsstyrelse",
+   "beskrivning": null,
+   "ikrafttradandedatumForeskrifter": null,
+   "provningsmyndighetTillstand": null,
+   "provningsmyndighetDispens": null,
+   "tillsynsmyndighet": null,
+   "atom.link": []
+  }
+ ],
+ "wkt": "POLYGON (( 664255.012 6570263.323, 664258.108 6570255.362, 664261.74 6570244.408, 664262.873 6570233.424, 664273.308 6570240.904, 664454.415 6570370.713, 664345.387 6570519.364, 664281.227 6570492.593, 664215.157 6570518.938, 664210.652 6570520.734, 664216.044 6570508.802, 664224.248 6570491.904, 664230.927 6570476.988, 664233.56 6570466.022, 664247.02 6570407.197, 664254.082 6570381.287, 664257.763 6570366.336, 664258.98 6570348.353, 664258.022 6570324.347, 664255.661 6570292.326, 664254.556 6570280.314, 664255.012 6570263.323))",
+ "purposes": [
+  {
+   "id": "1.5",
+   "nvrId": "2000018",
+   "beslutsstatus": "Gällande",
+   "beskrivning": "Kärlväxtflora",
+   "namn": "Bevara biologisk mångfald",
+   "atom.link": [
+    {
+     "rel": "self",
+     "href": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/syfte/2000018/G%C3%A4llande/1.5"
+    }
+   ]
+  },
+  {
+   "id": "3.27",
+   "nvrId": "2000018",
+   "beslutsstatus": "Gällande",
+   "beskrivning": "Syfte åberopat, men ej preciserat",
+   "namn": "Tillgodose behov av område för friluftslivet",
+   "atom.link": [
+    {
+     "rel": "self",
+     "href": "https://geodata.naturvardsverket.se/naturvardsregistret/rest/v3/syfte/2000018/G%C3%A4llande/3.27"
+    }
+   ]
+  }
+ ]
+}
