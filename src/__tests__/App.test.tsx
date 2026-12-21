@@ -1,7 +1,11 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import App from '../../App';
+import * as Haptics from 'expo-haptics';
+import * as Location from 'expo-location';
+import { Pedometer } from 'expo-sensors';
 import monuments from '../data/fallback/monuments.json';
+import { PROGRESS_KEY } from '../store/useGameProgress';
 import type { MapToRNMessage, RNToMapMessage } from '../types/mapBridge';
 import { mockFetch } from './mockFetch';
 
@@ -19,12 +23,26 @@ const camera = {
   tiltMode: '3d', visiblePoiCount: 0, showDetailedPois: false,
 } as const;
 
+/** 42 m from the starting point. */
+const NEARBY = monuments.data.find(({ raaNumber }) => raaNumber === 'Huddinge 257:1')!;
+
+const savedGame = async () => JSON.parse((await AsyncStorage.getItem(PROGRESS_KEY)) ?? 'null');
+
+/** Answers yes to the permission question and returns a way to move the phone. */
+async function startWalking() {
+  await fireEvent.press(screen.getByText('Börja'));
+  const [, onPosition] = jest.mocked(Location.watchPositionAsync).mock.lastCall!;
+  return (lat: number, lng: number, accuracy = 8) =>
+    act(async () => onPosition({ coords: { latitude: lat, longitude: lng, accuracy } } as Location.LocationObject));
+}
+
 beforeEach(async () => {
+  jest.clearAllMocks();
   await AsyncStorage.clear();
   postMessage.mockClear();
   mockFetch(() => Promise.reject(new Error('offline')));
   await render(<App />);
-  await screen.findByText(/Sparad prognos/);
+  await screen.findByText('Sparat');
 });
 
 async function openMap(): Promise<void> {
@@ -81,28 +99,99 @@ it('controls the camera with the buttons', async () => {
 
 it('steps through the weather types and back to the real weather', async () => {
   await openMap();
-  const next = () => fireEvent.press(screen.getByLabelText('Prova nästa väder'));
+  const next = () => fireEvent.press(screen.getByLabelText(/^Väder:/));
   await next();
-  expect(screen.getByText('Förhandsvisning')).toBeTruthy();
+  expect(screen.getByLabelText(/förhandsvisning$/)).toBeTruthy();
   expect(last('UPDATE_WEATHER')?.weather.category).toBe('clear');
   for (let i = 0; i < 8; i++) await next();
-  expect(screen.getByText('Sparad prognos')).toBeTruthy();
+  expect(screen.getByLabelText(/sparad prognos$/)).toBeTruthy();
 });
 
-it('lets the user discover a monument that is close enough', async () => {
-  const { id, name } = monuments.data[0]!;
+it('discovers a monument that is close enough, celebrates it and saves it', async () => {
+  const far = monuments.data[0]!;
   await openMap();
-  await receive({ type: 'POI_TAPPED', id, kind: 'monument', distanceMeters: 300 });
-  expect(screen.getByText('Okänd fornlämning')).toBeTruthy();
-  expect(screen.queryByText('Upptäck platsen')).toBeNull();
+  await receive({ type: 'POI_TAPPED', id: far.id, kind: 'monument', distanceMeters: 300 });
+  expect(screen.getByText('Oupptäckt fornlämning')).toBeTruthy();
+  expect(screen.queryByText(/Upptäck fornlämning!/)).toBeNull();
 
-  await receive({ type: 'POI_TAPPED', id, kind: 'monument', distanceMeters: 30 });
-  await fireEvent.press(screen.getByText('Upptäck platsen'));
-  expect(screen.getByText(name)).toBeTruthy();
-  expect(last('UPDATE_DISCOVERED')?.discoveredMonumentIds).toEqual([id]);
+  await receive({ type: 'POI_TAPPED', id: NEARBY.id, kind: 'monument', distanceMeters: 42 });
+  await fireEvent.press(screen.getByText('Upptäck fornlämning! (+100 XP)'));
+  expect(screen.getByText('Boplats')).toBeTruthy();
+  expect(screen.getByText('Vad är det här?')).toBeTruthy();
+  expect(last('UPDATE_DISCOVERED')?.discoveredMonumentIds).toEqual([NEARBY.id]);
+  expect(screen.getByText('+100 XP!')).toBeTruthy();
+  expect(Haptics.notificationAsync).toHaveBeenCalled();
+  // The forecast is an old sample, so it must not count as today's weather.
+  expect((await savedGame()).monuments[NEARBY.id]).toMatchObject({ name: 'Boplats', weather: null });
 
   await receive({ type: 'MAP_TAPPED', lat: 59.2, lng: 18 });
-  expect(screen.queryByText(name)).toBeNull();
+  expect(screen.queryByText('Vad är det här?')).toBeNull();
+});
+
+it('uncovers land and visits the reserve while walking in Huddinge', async () => {
+  await openMap();
+  const circles = () => last('UPDATE_DISCOVERED')!.circles.length;
+  const before = circles();
+  const walkTo = await startWalking();
+  await walkTo(59.2553, 17.9205);
+  // The place itself and a starting area around it.
+  expect(circles()).toBe(before + 2);
+  expect(last('UPDATE_PLAYER')?.player).toMatchObject({ lat: 59.2553, lng: 17.9205 });
+  expect(last('FOCUS_LOCATION')).toMatchObject({ lat: 59.2553, lng: 17.9205 });
+  expect(Object.values((await savedGame()).reserves)).toMatchObject([{ name: 'Gömmaren' }]);
+
+  await walkTo(59.25532, 17.9205);
+  expect(circles()).toBe(before + 2);
+  await walkTo(59.2558, 17.9205);
+  expect(circles()).toBe(before + 3);
+  await walkTo(59.2568, 17.9205, 400);
+  expect(circles()).toBe(before + 3);
+  expect(screen.getByText(/Platsen är osäker/)).toBeTruthy();
+});
+
+it('stays by Gömmaren when the phone is somewhere else, without giving progress', async () => {
+  await openMap();
+  expect(screen.getByText(/Tillåt plats/)).toBeTruthy();
+  const walkTo = await startWalking();
+  expect(screen.getByText(/Söker efter din plats/)).toBeTruthy();
+  await walkTo(59.3293, 18.0686);
+  expect(screen.getByText(/utanför Huddinge/)).toBeTruthy();
+  expect(last('UPDATE_PLAYER')?.player).toMatchObject({ lat: 59.25369, lng: 17.92462 });
+  expect(await savedGame()).toBeNull();
+});
+
+it('explains when the position may not be used, and still works', async () => {
+  jest.mocked(Location.requestForegroundPermissionsAsync).mockResolvedValueOnce({
+    granted: false, canAskAgain: false, status: 'denied',
+  } as Location.LocationPermissionResponse);
+  await openMap();
+  await fireEvent.press(screen.getByText('Börja'));
+  expect(screen.getByText(/får inte se din plats/)).toBeTruthy();
+  expect(last('UPDATE_PLAYER')?.player).not.toBeNull();
+});
+
+it('counts only new steps from the pedometer', async () => {
+  const walkTo = await startWalking();
+  await walkTo(59.2553, 17.9205);
+  const report = jest.mocked(Pedometer.watchStepCount).mock.lastCall![0];
+  // The second report includes the first; the third is from a restarted sensor.
+  for (const steps of [600, 1500, 20]) await act(async () => report({ steps }));
+  expect(screen.getByText('1\u00A0520 steg')).toBeTruthy();
+});
+
+it('opens the journal and jumps from it to a place on the map', async () => {
+  await openMap();
+  await receive({ type: 'POI_TAPPED', id: NEARBY.id, kind: 'monument', distanceMeters: 42 });
+  await fireEvent.press(screen.getByText(/Upptäck fornlämning!/));
+  expect(screen.getByTestId('new-badge-dot')).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText('Öppna upptäcktsdagboken, ny badge'));
+  expect(screen.getByText('Ny!')).toBeTruthy();
+  await fireEvent.press(screen.getByText('Reservat & eldplatser'));
+  await fireEvent.press(screen.getByLabelText('Visa Orlången på kartan'));
+  expect(screen.queryByText('Upptäcktsdagbok')).toBeNull();
+  expect(screen.queryByTestId('new-badge-dot')).toBeNull();
+  expect(last('FOCUS_LOCATION')).toMatchObject({ lat: expect.closeTo(59.21, 1), zoom: expect.any(Number) });
+  expect(screen.getByText(/1 742 hektar/)).toBeTruthy();
 });
 
 it('offers a retry when the map cannot start, and survives a crashed WebView', async () => {
