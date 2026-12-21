@@ -6,6 +6,7 @@ export const COLORS = {
   ink: '#3A2412',
   muted: '#6B5236',
   forest: '#2F5D3A',
+  leaf: '#4E8F5B',
   gold: '#E3A82B',
   rust: '#96401C',
 } as const;
