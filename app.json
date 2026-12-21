@@ -1,0 +1,53 @@
+{
+  "expo": {
+    "name": "Huddinge Äventyrskarta",
+    "slug": "huddinge-aventyrskarta",
+    "description": "Utforska Huddinges fornlämningar, naturreservat, leder och eldplatser på en äventyrskarta.",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "supportsTablet": true,
+      "infoPlist": {
+        "CFBundleDevelopmentRegion": "sv",
+        "NSLocationWhenInUseUsageDescription": "Äventyrskartan använder din plats för att visa var du är och vilka fornlämningar, leder och eldplatser som finns nära dig.",
+        "NSMotionUsageDescription": "Äventyrskartan använder rörelsesensorerna för att räkna dina steg och visa åt vilket håll du är på väg."
+      }
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": false,
+      "permissions": [
+        "ACCESS_FINE_LOCATION",
+        "ACCESS_COARSE_LOCATION",
+        "ACTIVITY_RECOGNITION"
+      ]
+    },
+    "plugins": [
+      [
+        "expo-location",
+        {
+          "locationWhenInUsePermission": "Äventyrskartan använder din plats för att visa var du är och vilka fornlämningar, leder och eldplatser som finns nära dig."
+        }
+      ],
+      [
+        "expo-sensors",
+        {
+          "motionPermission": "Äventyrskartan använder rörelsesensorerna för att räkna dina steg och visa åt vilket håll du är på väg."
+        }
+      ],
+      "expo-font",
+      "expo-asset"
+    ]
+  }
+}
