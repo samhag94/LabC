@@ -80,6 +80,8 @@ export type RNToMapMessage =
       bearing?: number;
       /** Jumps instead of flying there. */
       instant?: boolean;
+      /** Glides along with a walking player. Meant to be sent many times a second. */
+      follow?: boolean;
     }
   | { type: 'SET_TILT_MODE'; mode: TiltMode }
   | { type: 'ZOOM_BY'; delta: number }
@@ -105,8 +107,8 @@ export type MapToRNMessage =
   | { type: 'MAP_READY' }
   /** `INIT_WORLD` has been built and the first frame is on screen. */
   | { type: 'WORLD_READY'; buildMs: number }
-  /** `distanceMeters` is measured from the player; null without a position. */
-  | { type: 'POI_TAPPED'; id: string; kind: PoiKind; distanceMeters: number | null }
+  /** `at` is the ground under the finger. `distanceMeters` is measured from the player; null without a position. */
+  | { type: 'POI_TAPPED'; id: string; kind: PoiKind; at: LatLng; distanceMeters: number | null }
   | { type: 'MAP_TAPPED'; lat: number; lng: number }
   | ({ type: 'CAMERA_CHANGED' } & CameraState)
   /** Something failed inside the WebView, for example WebGL being unavailable. */

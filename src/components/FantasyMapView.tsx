@@ -31,6 +31,8 @@ import { COLORS, FLOATING } from './theme';
 export interface PoiTap {
   id: string;
   kind: PoiKind;
+  /** The ground under the finger. */
+  at: LatLng;
   /** Metres from the player when tapped; null without a position. */
   distanceMeters: number | null;
 }
@@ -61,6 +63,8 @@ export interface FantasyMapViewProps {
   topInset?: number;
   /** Space covered by the parent's own panels at the bottom of the map. */
   bottomInset?: number;
+  /** Width covered in the bottom left corner, for example by a joystick. */
+  bottomLeftInset?: number;
   onReady?: () => void;
   onPoiTapped?: (poi: PoiTap) => void;
   /** A tap on the ground, away from everything that can be tapped. */
@@ -84,6 +88,7 @@ type Status = 'loading' | 'ready' | 'failed';
 
 export function FantasyMapView(props: FantasyMapViewProps) {
   const { ref, world, player, revealed, discoveredMonumentIds, initialView, topInset = 0, bottomInset = 0 } = props;
+  const { bottomLeftInset = 0 } = props;
   const weather = props.weatherOverride ?? props.weather;
   const insets = useSafeAreaInsets();
   const webView = useRef<WebView<object>>(null);
@@ -95,6 +100,8 @@ export function FantasyMapView(props: FantasyMapViewProps) {
   const [status, setStatus] = useState<Status>('loading');
   const [reloads, setReloads] = useState(0);
   const [camera, setCamera] = useState<CameraState | null>(null);
+  /** Unknown until the first layout. */
+  const [height, setHeight] = useState(Infinity);
   /** Where the camera starts: later the last view, in case the page reloads. */
   const startView = useRef(initialView);
 
@@ -121,7 +128,7 @@ export function FantasyMapView(props: FantasyMapViewProps) {
     const { centerLat, centerLng, zoom } = view.current;
     const offset = haversineDistance(previous, { lat: centerLat, lng: centerLng });
     if (offset <= zoomToDistance(zoom) * FOLLOW_REACH) {
-      send({ type: 'FOCUS_LOCATION', lat: player.lat, lng: player.lng });
+      send({ type: 'FOCUS_LOCATION', lat: player.lat, lng: player.lng, follow: true });
     }
   }, [connection, send, player]);
 
@@ -172,8 +179,8 @@ export function FantasyMapView(props: FantasyMapViewProps) {
         setStatus('ready');
         return props.onReady?.();
       case 'POI_TAPPED': {
-        const { id, kind, distanceMeters } = message;
-        return props.onPoiTapped?.({ id, kind, distanceMeters });
+        const { id, kind, at, distanceMeters } = message;
+        return props.onPoiTapped?.({ id, kind, at, distanceMeters });
       }
       case 'MAP_TAPPED':
         return props.onMapTapped?.({ lat: message.lat, lng: message.lng });
@@ -192,8 +199,15 @@ export function FantasyMapView(props: FantasyMapViewProps) {
     }
   };
 
+  const controlsTop = Math.max(topInset, insets.top) + 12;
+  const bottom = Math.max(insets.bottom, 8) + bottomInset;
+
   return (
-    <View style={styles.container}>
+    <View
+      testID="map"
+      style={styles.container}
+      onLayout={({ nativeEvent }) => setHeight(nativeEvent.layout.height)}
+    >
       <WebView<object>
         key={reloads}
         ref={webView}
@@ -209,7 +223,12 @@ export function FantasyMapView(props: FantasyMapViewProps) {
         javaScriptEnabled
         scrollEnabled={false}
         bounces={false}
+        // The page fills the screen by itself; iOS must not move it for the notch.
+        automaticallyAdjustContentInsets={false}
+        contentInsetAdjustmentBehavior="never"
         overScrollMode="never"
+        nestedScrollEnabled={false}
+        allowsInlineMediaPlayback
         setBuiltInZoomControls={false}
         showsHorizontalScrollIndicator={false}
         showsVerticalScrollIndicator={false}
@@ -220,11 +239,12 @@ export function FantasyMapView(props: FantasyMapViewProps) {
 
       {status === 'ready' && (
         <>
-          <View style={[styles.controls, { top: Math.max(topInset, insets.top) + 12, right: insets.right + 12 }]} pointerEvents="box-none">
+          <View style={[styles.controls, { top: controlsTop, right: insets.right + 12 }]} pointerEvents="box-none">
             <MapControls
               bearing={camera?.bearing ?? 0}
               tiltMode={camera?.tiltMode ?? '3d'}
               canRecenter={player !== null}
+              height={height - controlsTop - bottom}
               onResetNorth={() => send({ type: 'RESET_NORTH' })}
               onToggleTilt={() =>
                 send({ type: 'SET_TILT_MODE', mode: (camera?.tiltMode ?? '3d') === '3d' ? '2d' : '3d' })
@@ -235,10 +255,7 @@ export function FantasyMapView(props: FantasyMapViewProps) {
               }
             />
           </View>
-          <View
-            style={[styles.bottom, { bottom: Math.max(insets.bottom, 8) + bottomInset }]}
-            pointerEvents="none"
-          >
+          <View style={[styles.bottom, { bottom, left: 12 + bottomLeftInset }]} pointerEvents="none">
             {camera && !camera.showDetailedPois && (
               <Text style={styles.hint}>Zooma in för att upptäcka fornlämningar</Text>
             )}
@@ -272,7 +289,7 @@ const styles = StyleSheet.create({
   container: { flex: 1, backgroundColor: COLORS.parchmentDark },
   web: { flex: 1, backgroundColor: COLORS.parchmentDark },
   controls: { position: 'absolute' },
-  bottom: { position: 'absolute', left: 12, right: 12, alignItems: 'center', gap: 8 },
+  bottom: { position: 'absolute', right: 12, alignItems: 'center', gap: 8 },
   hint: {
     ...FLOATING,
     overflow: 'hidden',
@@ -280,6 +297,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     fontSize: 15,
+    textAlign: 'center',
     color: COLORS.ink,
   },
   credit: {
