@@ -165,6 +165,8 @@ class MapEngine {
       case 'RESET_NORTH':
         return this.rig.flyTo({ bearing: 0 });
       case 'SET_PAUSED':
+        // Resuming twice would start a second render loop.
+        if (this.paused === message.paused) return;
         this.paused = message.paused;
         this.lastFrame = 0;
         if (!message.paused) requestAnimationFrame(this.frame);
@@ -297,7 +299,7 @@ class MapEngine {
     const ground = this.groundY(rig.view.x, rig.view.z);
     rig.groundY += (ground - rig.groundY) * (dt === 0 ? 1 : 1 - Math.exp(-dt * 6));
     rig.update(dt);
-    this.player.update(dt);
+    this.player.update(dt, rig.view.zoom);
     this.terrain.update(rig.view.x, rig.view.z, rig.distance);
     this.scatter.update(rig.view.x, rig.view.z, rig.distance, {
       land: this.land,

@@ -154,7 +154,7 @@ export function createDecal(options: {
   /** Stays level instead of following the terrain. */
   flat?: boolean;
   renderOrder: number;
-}): { mesh: Mesh; own: { uCenter: { value: { x: number; y: number } }; uTurn: { value: number } } } {
+}): { mesh: Mesh; own: { uCenter: { value: { x: number; y: number } }; uTurn: { value: number }; uPixels: { value: number } } } {
   const own = {
     uCenter: { value: { x: 0, y: 0 } },
     uTurn: { value: 0 },

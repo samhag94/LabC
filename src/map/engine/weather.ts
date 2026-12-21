@@ -134,7 +134,7 @@ void main() {
   float box = uCamDist * 3.0;
   vec2 p = wrapAround(aSeed.xy, uWind * uTime * uCamDist * 0.0035, box);
   float here = smoothstep(0.0, 0.12, uClouds - aSeed.w);
-  float size = uCamDist * (0.12 + 0.12 * aSeed.z) * here;
+  float size = uCamDist * (0.09 + 0.10 * aSeed.z) * here;
   float turn = aSeed.z * 6.28;
   mat2 r = mat2(cos(turn), -sin(turn), sin(turn), cos(turn));
   vec3 q = position;
@@ -142,11 +142,11 @@ void main() {
   vNormal2 = normal;
   vNormal2.xz = r * vNormal2.xz;
   vec3 center = vec3(p.x, uCamDist * (0.24 + 0.12 * aSeed.z), p.y);
-  vWorld = center + q * size;
-  // Clouds frame the view and part in the middle, so the map stays readable.
+  // Clouds frame the view and shrink away in the middle, so the map stays readable.
   vec4 clip = projectionMatrix * viewMatrix * vec4(center, 1.0);
-  vAlpha = 0.94 * smoothstep(0.40, 0.72, length(clip.xy / clip.w * vec2(0.8, 1.0)));
-  vAlpha *= smoothstep(0.48, 0.6, distance(cameraPosition, center) / uCamDist);
+  size *= smoothstep(0.46, 0.74, length(clip.xy / clip.w * vec2(0.8, 1.0)));
+  vWorld = center + q * size;
+  vAlpha = 0.95 * smoothstep(0.48, 0.6, distance(cameraPosition, center) / uCamDist);
   vAlpha *= 1.0 - smoothstep(0.42, 0.5, distance(p, uCamTarget) / box);
   gl_Position = projectionMatrix * viewMatrix * vec4(vWorld, 1.0);
 }`;

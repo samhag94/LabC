@@ -46,6 +46,15 @@ it('sends the whole world to the map offline, once it is listening', async () =>
   expect(screen.queryByText('Rullar ut kartan …')).toBeNull();
 });
 
+it('sends everything again if the page in the WebView reloads by itself', async () => {
+  await openMap();
+  postMessage.mockClear();
+  await receive({ type: 'MAP_READY' });
+  expect(new Set(sent().map(({ type }) => type))).toEqual(
+    new Set(['UPDATE_DISCOVERED', 'UPDATE_PLAYER', 'UPDATE_WEATHER', 'FOCUS_LOCATION', 'INIT_WORLD']),
+  );
+});
+
 it('tells the user to zoom in while monuments are hidden', async () => {
   await openMap();
   await receive(camera);

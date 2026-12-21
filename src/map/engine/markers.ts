@@ -26,6 +26,10 @@ const MAX_MONUMENTS = 140;
 /** A finger covers about this many CSS pixels. */
 const TAP_RADIUS_PX = 30;
 
+/** Heights on screen in CSS pixels. */
+const QUESTION_PX = 38;
+const LANDMARK_PX = 72;
+
 interface MonumentSpot extends ScenePoint {
   source: MapMonument;
 }
@@ -51,14 +55,14 @@ export class Markers {
   private flamePixels = 30;
 
   private readonly crest = createCrest(false);
-  private readonly questions = new BillboardField({ texture: this.crest, pixels: 38, capacity: MAX_MONUMENTS, renderOrder: 12 });
+  private readonly questions = new BillboardField({ texture: this.crest, pixels: QUESTION_PX, capacity: MAX_MONUMENTS, renderOrder: 12 });
   private readonly nearby = new BillboardField({ texture: createCrest(true), pixels: 56, capacity: 40, pulse: 1, renderOrder: 15 });
   private readonly emblems = new BillboardField({ texture: createFlameEmblem(), pixels: 30, capacity: 400, renderOrder: 11 });
   private readonly halos = new BillboardField({
-    texture: createGlow(), pixels: 150, capacity: 40, additive: true, tint: [1, 0.72, 0.2], pulse: 1.6, renderOrder: 13,
+    texture: createGlow(), pixels: 130, capacity: 40, additive: true, tint: [0.72, 0.5, 0.12], pulse: 1.6, renderOrder: 13,
   });
   private readonly beams = new BillboardField({
-    texture: createBeam(), pixels: 190, capacity: 40, additive: true, tint: [1, 0.8, 0.35], pulse: 0.5, renderOrder: 14,
+    texture: createBeam(), pixels: 190, capacity: 40, additive: true, tint: [0.85, 0.66, 0.26], pulse: 0.5, renderOrder: 14,
   });
   private readonly fireGlow = new BillboardField({
     texture: createGlow(), pixels: 96, capacity: 400, additive: true, tint: [0.62, 0.28, 0.07], flicker: 1, renderOrder: 9,
@@ -67,7 +71,7 @@ export class Markers {
   private readonly landmarks = new Map(
     LANDMARK_KINDS.map((kind) => [
       kind,
-      new PropField(createLandmark(kind), { capacity: MAX_MONUMENTS, minPixels: 54, snowCap: 0.8, bias: 0.025, renderOrder: 3 }),
+      new PropField(createLandmark(kind), { capacity: MAX_MONUMENTS, minPixels: LANDMARK_PX, snowCap: 0.8, bias: 0.025, renderOrder: 3 }),
     ]),
   );
 
@@ -178,7 +182,7 @@ export class Markers {
     };
     for (const spot of this.shown) {
       const { source } = spot;
-      const height = this.discovered.has(source.id) ? 54 : 38;
+      const height = this.discovered.has(source.id) ? LANDMARK_PX : QUESTION_PX;
       test(spot, height, () => ({ id: source.id, kind: 'monument', location: source.location }));
     }
     for (const spot of this.firepits) {

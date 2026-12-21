@@ -77,8 +77,11 @@ export function FantasyMapView(props: FantasyMapViewProps) {
   const weather = props.weatherOverride ?? props.weather;
   const insets = useSafeAreaInsets();
   const webView = useRef<WebView<object>>(null);
-  /** The engine listens; it does so again after every reload. */
-  const [isConnected, setIsConnected] = useState(false);
+  /**
+   * Counts how many times the engine has started; 0 while it is not listening.
+   * The page can reload by itself, and then everything has to be sent again.
+   */
+  const [connection, setConnection] = useState(0);
   const [status, setStatus] = useState<Status>('loading');
   const [reloads, setReloads] = useState(0);
   const [camera, setCamera] = useState<CameraState | null>(null);
@@ -90,35 +93,35 @@ export function FantasyMapView(props: FantasyMapViewProps) {
 
   // One effect per message type: only what has changed crosses the bridge.
   useEffect(() => {
-    if (isConnected) send({ type: 'UPDATE_DISCOVERED', circles: revealed, discoveredMonumentIds });
-  }, [isConnected, send, revealed, discoveredMonumentIds]);
+    if (connection) send({ type: 'UPDATE_DISCOVERED', circles: revealed, discoveredMonumentIds });
+  }, [connection, send, revealed, discoveredMonumentIds]);
 
   useEffect(() => {
-    if (isConnected) send({ type: 'UPDATE_PLAYER', player });
-  }, [isConnected, send, player]);
+    if (connection) send({ type: 'UPDATE_PLAYER', player });
+  }, [connection, send, player]);
 
   useEffect(() => {
-    if (isConnected && weather) {
+    if (connection && weather) {
       send({ type: 'UPDATE_WEATHER', weather, effects: getWeatherEffects(weather) });
     }
-  }, [isConnected, send, weather]);
+  }, [connection, send, weather]);
 
   useEffect(() => {
-    if (isConnected) send({ type: 'FOCUS_LOCATION', ...firstView.current, instant: true });
-  }, [isConnected, send]);
+    if (connection) send({ type: 'FOCUS_LOCATION', ...firstView.current, instant: true });
+  }, [connection, send]);
 
   // Last, so that the first frame already has the right place and weather.
   useEffect(() => {
-    if (isConnected) send({ type: 'INIT_WORLD', world });
-  }, [isConnected, send, world]);
+    if (connection) send({ type: 'INIT_WORLD', world });
+  }, [connection, send, world]);
 
   useEffect(() => {
-    if (!isConnected) return;
+    if (!connection) return;
     const subscription = AppState.addEventListener('change', (state) =>
       send({ type: 'SET_PAUSED', paused: state === 'background' }),
     );
     return () => subscription.remove();
-  }, [isConnected, send]);
+  }, [connection, send]);
 
   useImperativeHandle(
     ref,
@@ -130,7 +133,7 @@ export function FantasyMapView(props: FantasyMapViewProps) {
   );
 
   const reload = useCallback(() => {
-    setIsConnected(false);
+    setConnection(0);
     setStatus('loading');
     setReloads((count) => count + 1);
   }, []);
@@ -139,7 +142,7 @@ export function FantasyMapView(props: FantasyMapViewProps) {
     const message = parseMapMessage(event.nativeEvent.data);
     switch (message?.type) {
       case 'MAP_READY':
-        return setIsConnected(true);
+        return setConnection((count) => count + 1);
       case 'WORLD_READY':
         setStatus('ready');
         return props.onReady?.();

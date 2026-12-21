@@ -18,9 +18,9 @@ import { describePoi } from './src/utils/poiInfo';
 import { createPreviewWeather, WEATHER_PREVIEW_ORDER } from './src/utils/weatherEffects';
 
 /** On Gömmarrundan, a few steps from an ancient settlement. */
-const START_POSITION: PlayerState = { lat: 59.25378, lng: 17.92487, heading: 60 };
+const START_POSITION: PlayerState = { lat: 59.25369, lng: 17.92462, heading: 60 };
 /** Shows the edge between the revealed land and the parchment. */
-const START_VIEW = { lat: 59.2522, lng: 17.9262, zoom: 14 };
+const START_VIEW = { lat: 59.2508, lng: 17.9258, zoom: 13.55 };
 
 export default function App() {
   return (

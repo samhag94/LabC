@@ -85,7 +85,7 @@ export function getWeatherEffects(weather: WeatherSnapshot): WeatherEffects {
   if (effects.rain > 0) effects.rain = clamp01(effects.rain + extra);
   if (effects.snow > 0) effects.snow = clamp01(effects.snow + extra);
   if (weather.category === 'partly_cloudy') {
-    effects.clouds = clamp01(Math.max(0.3, weather.cloudCover * 0.8));
+    effects.clouds = clamp01(Math.max(0.4, weather.cloudCover));
   }
   return {
     ...effects,

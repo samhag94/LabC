@@ -45,10 +45,10 @@ describe('trails', () => {
   const trails = parseOsmTrails(trailsResponse);
 
   it('parses real routes and merges the sections of Huddingeleden', () => {
-    expect(trails.map(({ name }) => name)).toEqual(['Gömmarrundan', 'Huddingeleden']);
-    expect(trails[0]).toMatchObject({ id: 'osm:relation/7012963', marking: 'Orange', source: 'openstreetmap' });
-    expect(trails[0]!.lengthMeters).toBeGreaterThan(3000);
-    expect(trails[0]!.lengthMeters).toBeLessThan(4000);
+    expect(trails.map(({ name }) => name)).toEqual(['Huddingeleden', 'Gömmarrundan']);
+    expect(trails[1]).toMatchObject({ id: 'osm:relation/7012963', marking: 'Orange', source: 'openstreetmap' });
+    expect(trails[1]!.lengthMeters).toBeGreaterThan(3000);
+    expect(trails[1]!.lengthMeters).toBeLessThan(4000);
   });
 
   it('draws a shared way once, splits clipped ways and skips what is not a trail', () => {

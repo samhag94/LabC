@@ -8,6 +8,9 @@ import { PropField } from './props';
 
 /** Longer moves are jumps (demo mode, a new GPS fix), not walking. */
 const JUMP_M = 400;
+/** Sizes on screen in CSS pixels when zoomed in. */
+const FIGURE_PX = 62;
+const RING_PX = 120;
 
 const RING = /* glsl */ `
   vec2 q = vUv - 0.5;
@@ -29,8 +32,8 @@ export class Player {
   private heading = 0;
   private targetHeading = 0;
   private time = 0;
-  private readonly figure = new PropField(createExplorer(), { capacity: 1, minPixels: 62, snowCap: 0.3, bias: 0.06, renderOrder: 4 });
-  private readonly ring = createDecal({ fragment: RING, pixels: 120, flat: true, renderOrder: 2 });
+  private readonly figure = new PropField(createExplorer(), { capacity: 1, minPixels: FIGURE_PX, snowCap: 0.3, bias: 0.06, renderOrder: 4 });
+  private readonly ring = createDecal({ fragment: RING, pixels: RING_PX, flat: true, renderOrder: 2 });
   private readonly hasHeading = { value: 0 };
 
   constructor(parent: Object3D) {
@@ -57,8 +60,12 @@ export class Player {
     this.ring.mesh.visible = true;
   }
 
-  update(dt: number): void {
+  update(dt: number, zoom: number): void {
     if (!this.target) return;
+    // Smaller in the overview, where the explored land would be hidden otherwise.
+    const scale = 0.55 + 0.45 * Math.min(1, Math.max(0, (zoom - 10.5) / 3));
+    this.figure.own.uMinPixels.value = FIGURE_PX * scale;
+    this.ring.own.uPixels.value = RING_PX * scale;
     this.time += dt;
     const ease = 1 - Math.exp(-dt * 5);
     this.position.x += (this.target.x - this.position.x) * ease;

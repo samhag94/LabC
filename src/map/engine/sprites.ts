@@ -113,7 +113,8 @@ export const createBeam = (): CanvasTexture =>
   draw(128, (g) => {
     for (let y = 0; y < 128; y++) {
       const light = g.createLinearGradient(34, 0, 94, 0);
-      const strength = (y / 128) ** 1.4;
+      // Strongest a bit above the ground, so that it has no hard lower edge.
+      const strength = (y / 128) ** 1.4 * Math.min(1, (127 - y) / 34);
       light.addColorStop(0, 'rgba(255,255,255,0)');
       light.addColorStop(0.5, `rgba(255,255,255,${strength})`);
       light.addColorStop(1, 'rgba(255,255,255,0)');

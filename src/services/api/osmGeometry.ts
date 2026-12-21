@@ -140,7 +140,9 @@ export function parseOsmTrails(response: OverpassResponse): Trail[] {
     trails.set(name, trail);
   }
 
-  return [...trails].flatMap(([name, { element, ways }]) => {
+  // Servers may answer in any order; a stable one avoids needless map rebuilds.
+  const ordered = [...trails].sort(([, a], [, b]) => a.element.id - b.element.id);
+  return ordered.flatMap(([name, { element, ways }]) => {
     const lines = joinSegments([...ways.values()].flat()).map((line) =>
       simplifyLine(line, TRAIL_TOLERANCE_M).map(roundPosition),
     );
