@@ -13,6 +13,7 @@ import {
   HUDDINGE_TRAIL_IDS,
 } from '../src/constants/huddinge';
 import { fetchNatureReserves, fetchTrails } from '../src/services/api/naturvardsverket';
+import { fetchBoundary, fetchLakes, fetchOsmTrails } from '../src/services/api/osmGeometry';
 import { fetchFirepits } from '../src/services/api/overpass';
 import { fetchMonuments } from '../src/services/api/raa';
 import { fetchForecast } from '../src/services/api/smhi';
@@ -25,6 +26,9 @@ const DATASETS: Record<string, () => Promise<unknown[]>> = {
   trails: () => fetchTrails(HUDDINGE_TRAIL_IDS, HUDDINGE_BBOX),
   monuments: () => fetchMonuments(HUDDINGE_MUNICIPALITY_NAME),
   firepits: () => fetchFirepits(HUDDINGE_BBOX),
+  osmTrails: () => fetchOsmTrails(HUDDINGE_BBOX),
+  lakes: () => fetchLakes(HUDDINGE_BBOX),
+  boundary: () => fetchBoundary(),
 };
 
 /** One element per line: compact, but still possible to review in a diff. */

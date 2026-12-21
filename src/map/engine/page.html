@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#e9d8b0;overscroll-behavior:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+#map{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#labels{position:fixed;inset:0;overflow:hidden;pointer-events:none}
+.label{position:absolute;left:0;top:0;white-space:nowrap;opacity:0;transition:opacity .25s;will-change:transform;font-family:Fell,Georgia,serif}
+.label.shown{opacity:1}
+.reserve{padding:2px 12px 3px;font-size:16px;color:#fdf3d6;background:linear-gradient(#3f7046,#2c5535);border:1px solid #1d3a23;box-shadow:0 1px 4px rgba(30,20,5,.45),inset 0 0 0 1px rgba(240,220,150,.55);clip-path:polygon(0 0,100% 0,calc(100% - 7px) 50%,100% 100%,0 100%,7px 50%);padding-inline:18px}
+.lake{font-size:15px;font-style:italic;letter-spacing:.06em;color:#17404f;text-shadow:0 0 3px #f1e6c4,0 0 3px #f1e6c4,0 0 6px #f1e6c4}
+.lake.revealed{color:#fff;text-shadow:0 1px 3px #0b4463,0 0 6px #0b4463}
+</style>
+</head>
+<body>
+<canvas id="map"></canvas>
+<div id="labels"></div>
+<script>/*ENGINE*/</script>
+</body>
+</html>
