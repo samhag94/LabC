@@ -12,15 +12,19 @@ import {
 } from '../constants/huddinge';
 import type {
   DataResult,
+  DataSource,
   Firepit,
+  Lake,
   Monument,
   MonumentHistory,
   NatureReserve,
+  PolygonRings,
   Trail,
   WeatherSnapshot,
 } from '../types/geo';
 import { fetchMonumentHistory } from './api/ksamsok';
 import { fetchNatureReserves, fetchTrails } from './api/naturvardsverket';
+import { fetchLakes, fetchOsmTrails } from './api/osmGeometry';
 import { fetchFirepits } from './api/overpass';
 import { fetchMonuments } from './api/raa';
 import { fetchForecast, selectSnapshot } from './api/smhi';
@@ -36,6 +40,8 @@ export const TTL_MS = {
   monuments: 7 * DAY,
   reserves: 7 * DAY,
   trails: 7 * DAY,
+  osmTrails: 14 * DAY,
+  lakes: 60 * DAY,
   history: 30 * DAY,
 } as const;
 
@@ -48,6 +54,18 @@ interface Bundle<T> {
   fetchedAt: string;
   data: T[];
 }
+
+// `require` keeps the bundles lazy: Metro evaluates a JSON module on first use.
+const BUNDLES = {
+  monuments: () => require('../data/fallback/monuments.json') as Bundle<Monument>,
+  reserves: () => require('../data/fallback/reserves.json') as Bundle<NatureReserve>,
+  trails: () => require('../data/fallback/trails.json') as Bundle<Trail>,
+  osmTrails: () => require('../data/fallback/osmTrails.json') as Bundle<Trail>,
+  lakes: () => require('../data/fallback/lakes.json') as Bundle<Lake>,
+  firepits: () => require('../data/fallback/firepits.json') as Bundle<Firepit>,
+  weather: () => require('../data/fallback/weather.json') as Bundle<WeatherSnapshot>,
+  boundary: () => require('../data/fallback/boundary.json') as Bundle<PolygonRings>,
+};
 
 /**
  * Loads a list dataset. An empty live answer counts as a failure: Huddinge has
@@ -72,14 +90,12 @@ function loadList<T>(
   });
 }
 
-// `require` keeps the bundles lazy: Metro evaluates a JSON module on first use.
-
 /** Ancient monuments and other cultural remains (RAÄ). */
 export function getMonuments(options?: LoadOptions): Promise<DataResult<Monument[]>> {
   return loadList(
     'monuments',
     () => fetchMonuments(HUDDINGE_MUNICIPALITY_NAME),
-    require('../data/fallback/monuments.json') as Bundle<Monument>,
+    BUNDLES.monuments(),
     options,
   );
 }
@@ -89,19 +105,69 @@ export function getNatureReserves(options?: LoadOptions): Promise<DataResult<Nat
   return loadList(
     'reserves',
     () => fetchNatureReserves(HUDDINGE_MUNICIPALITY_CODE),
-    require('../data/fallback/reserves.json') as Bundle<NatureReserve>,
+    BUNDLES.reserves(),
     options,
   );
 }
 
-/** Trails (Naturvårdsverket Friluftsliv). */
-export function getTrails(options?: LoadOptions): Promise<DataResult<Trail[]>> {
-  return loadList(
-    'trails',
-    () => fetchTrails(HUDDINGE_TRAIL_IDS, HUDDINGE_BBOX),
-    require('../data/fallback/trails.json') as Bundle<Trail>,
-    options,
-  );
+const SOURCE_RANK: Record<DataSource, number> = { live: 0, cache: 1, fallback: 2 };
+
+/** Combines two lists and reports the least fresh source of the two. */
+function mergeResults<T>(first: DataResult<T[]>, second: DataResult<T[]>): DataResult<T[]> {
+  const errors = [first.error, second.error].filter(Boolean);
+  return {
+    data: [...first.data, ...second.data],
+    source: SOURCE_RANK[first.source] >= SOURCE_RANK[second.source] ? first.source : second.source,
+    fetchedAt: first.fetchedAt < second.fetchedAt ? first.fetchedAt : second.fetchedAt,
+    ...(errors.length > 0 && { error: errors.join('; ') }),
+  };
+}
+
+/**
+ * Trails from Naturvårdsverket Friluftsliv together with the marked trails in
+ * OpenStreetMap. The sources are cached apart, so one can fail without the other.
+ */
+export async function getTrails(options?: LoadOptions): Promise<DataResult<Trail[]>> {
+  const [official, osm] = await Promise.all([
+    loadList(
+      'trails',
+      () => fetchTrails(HUDDINGE_TRAIL_IDS, HUDDINGE_BBOX),
+      BUNDLES.trails(),
+      options,
+    ),
+    loadList('osmTrails', () => fetchOsmTrails(HUDDINGE_BBOX), BUNDLES.osmTrails(), options),
+  ]);
+  return mergeResults(official, osm);
+}
+
+/** Named lakes (OpenStreetMap). */
+export function getLakes(options?: LoadOptions): Promise<DataResult<Lake[]>> {
+  return loadList('lakes', () => fetchLakes(HUDDINGE_BBOX), BUNDLES.lakes(), options);
+}
+
+/** Outline of the municipality. Always bundled, since it practically never changes. */
+export function getMunicipalityBoundary(): PolygonRings[] {
+  return BUNDLES.boundary().data;
+}
+
+/** Everything the map draws. */
+export interface MapDatasets {
+  reserves: NatureReserve[];
+  lakes: Lake[];
+  trails: Trail[];
+  firepits: Firepit[];
+  monuments: Monument[];
+}
+
+/** The bundled map data, available at once while the real sources are loading. */
+export function getBundledMapDatasets(): MapDatasets {
+  return {
+    reserves: BUNDLES.reserves().data,
+    lakes: BUNDLES.lakes().data,
+    trails: [...BUNDLES.trails().data, ...BUNDLES.osmTrails().data],
+    firepits: BUNDLES.firepits().data,
+    monuments: BUNDLES.monuments().data,
+  };
 }
 
 /** Firepits (OpenStreetMap). */
@@ -109,7 +175,7 @@ export function getFirepits(options?: LoadOptions): Promise<DataResult<Firepit[]
   return loadList(
     'firepits',
     () => fetchFirepits(HUDDINGE_BBOX),
-    require('../data/fallback/firepits.json') as Bundle<Firepit>,
+    BUNDLES.firepits(),
     options,
   );
 }
@@ -123,7 +189,7 @@ export async function getWeather(options?: LoadOptions): Promise<DataResult<Weat
   const forecast = await loadList(
     'weather',
     () => fetchForecast(HUDDINGE_CENTER),
-    require('../data/fallback/weather.json') as Bundle<WeatherSnapshot>,
+    BUNDLES.weather(),
     options,
   );
   const snapshot = selectSnapshot(forecast.data);
@@ -145,7 +211,7 @@ export function getMonumentHistory(
     fetcher: () => fetchMonumentHistory(monument),
     forceRefresh: options.forceRefresh,
     fallback: {
-      fetchedAt: (require('../data/fallback/monuments.json') as Bundle<Monument>).fetchedAt,
+      fetchedAt: BUNDLES.monuments().fetchedAt,
       data: {
         uri: monument.uri,
         descriptions: monument.shortDescription ? [monument.shortDescription] : [],

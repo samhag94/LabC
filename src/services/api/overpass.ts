@@ -1,7 +1,8 @@
 /**
- * Firepits from OpenStreetMap through the Overpass API (© OpenStreetMap
- * contributors, ODbL). Naturvårdsverket's facility dataset has no firepits in
- * Huddinge, so this is the app's firepit source.
+ * Firepits from OpenStreetMap, and the Overpass API client that all datasets
+ * from OpenStreetMap use (© OpenStreetMap contributors, ODbL).
+ * Naturvårdsverket's facility dataset has no firepits in Huddinge, so this is
+ * the app's firepit source. Trails and lakes are parsed in `osmGeometry.ts`.
  *
  * Verified quirks: requests without a proper User-Agent get 406, and a server
  * whose database is down answers 200 with an HTML error page.
@@ -23,12 +24,27 @@ const SERVER_TIMEOUT_MS = 10_000;
 /** The same site is often mapped both as a firepit and as a picnic site. */
 const DUPLICATE_DISTANCE_M = 15;
 
+export interface OverpassPoint {
+  lat: number;
+  lon: number;
+}
+
+export interface OverpassMember {
+  type: 'node' | 'way' | 'relation';
+  ref: number;
+  role: string;
+  geometry?: (OverpassPoint | null)[];
+}
+
 export interface OverpassElement {
   type: 'node' | 'way' | 'relation';
   id: number;
   lat?: number;
   lon?: number;
   center?: { lat: number; lon: number };
+  /** Way geometry from `out geom`. Points outside a clipping box are null. */
+  geometry?: (OverpassPoint | null)[];
+  members?: OverpassMember[];
   tags?: Record<string, string>;
 }
 
@@ -62,9 +78,7 @@ function describe(tags: Record<string, string>): string | null {
 
 /** Converts Overpass elements to unique, publicly accessible firepits. */
 export function parseFirepits(response: OverpassResponse): Firepit[] {
-  if (!Array.isArray(response.elements)) throw new Error('Overpass-svaret saknar element');
-  if (response.remark?.includes('error')) throw new Error(`Overpass: ${response.remark}`);
-
+  assertComplete(response);
   const firepits: Firepit[] = [];
   // Proper firepits first, so that they win over duplicates.
   const elements = [...response.elements].sort(
@@ -92,24 +106,53 @@ export function parseFirepits(response: OverpassResponse): Firepit[] {
   return firepits;
 }
 
-/** Fetches firepits, moving on to the next mirror if a server fails. */
-export async function fetchFirepits(bbox: BBox): Promise<Firepit[]> {
-  const errors: string[] = [];
-  for (const endpoint of ENDPOINTS) {
-    try {
-      const firepits = parseFirepits(
-        await fetchJson<OverpassResponse>(endpoint, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: `data=${encodeURIComponent(buildFirepitQuery(bbox))}`,
-          timeoutMs: SERVER_TIMEOUT_MS,
-        }),
-      );
-      if (firepits.length > 0) return firepits;
-      errors.push(`${new URL(endpoint).host} gav inga eldplatser`);
-    } catch (error) {
-      errors.push(error instanceof Error ? error.message : String(error));
+/** Throws if the server gave up half-way, so that partial data is never cached. */
+export function assertComplete(response: OverpassResponse): void {
+  if (!Array.isArray(response.elements)) throw new Error('Overpass-svaret saknar element');
+  if (response.remark?.includes('error')) throw new Error(`Overpass: ${response.remark}`);
+}
+
+/** The last request that was started; see `queryOverpass`. */
+let queue: Promise<unknown> = Promise.resolve();
+
+/**
+ * Runs a query and parses the answer, moving on to the next mirror if a server
+ * fails or finds nothing. Queries run one at a time, because the public servers
+ * only allow a couple of simultaneous requests per user.
+ */
+export function queryOverpass<T>(
+  query: string,
+  parse: (response: OverpassResponse) => T[],
+  options: { emptyMessage: string; timeoutMs?: number },
+): Promise<T[]> {
+  const run = async (): Promise<T[]> => {
+    const errors: string[] = [];
+    for (const endpoint of ENDPOINTS) {
+      try {
+        const items = parse(
+          await fetchJson<OverpassResponse>(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: `data=${encodeURIComponent(query)}`,
+            timeoutMs: options.timeoutMs ?? SERVER_TIMEOUT_MS,
+          }),
+        );
+        if (items.length > 0) return items;
+        errors.push(`${new URL(endpoint).host} ${options.emptyMessage}`);
+      } catch (error) {
+        errors.push(error instanceof Error ? error.message : String(error));
+      }
     }
-  }
-  throw new Error(errors.join('; '));
+    throw new Error(errors.join('; '));
+  };
+  const result = queue.then(run);
+  queue = result.catch(() => undefined);
+  return result;
+}
+
+/** Fetches firepits inside the box. */
+export function fetchFirepits(bbox: BBox): Promise<Firepit[]> {
+  return queryOverpass(buildFirepitQuery(bbox), parseFirepits, {
+    emptyMessage: 'gav inga eldplatser',
+  });
 }

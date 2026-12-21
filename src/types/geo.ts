@@ -78,9 +78,21 @@ export interface NatureReserve {
   url: string;
 }
 
-/** A trail ("led"/"stig") from Naturvårdsverket Friluftsliv. */
+/** A lake from OpenStreetMap. */
+export interface Lake {
+  /** Source-prefixed id, e.g. "osm:way/123". */
+  id: string;
+  name: string;
+  /** One entry per polygon; holes are islands. */
+  polygons: PolygonRings[];
+  areaHa: number;
+  /** Label point on the largest water surface. */
+  center: LatLng;
+}
+
+/** A trail ("led"/"stig") from Naturvårdsverket Friluftsliv or OpenStreetMap. */
 export interface Trail {
-  /** Friluftsliv `did`. */
+  /** Friluftsliv `did`, or a source-prefixed id such as "osm:relation/7012963". */
   id: string;
   name: string;
   /** Trail marking, e.g. "Orange". */
@@ -89,7 +101,7 @@ export interface Trail {
   /** One polyline per trail section inside the Huddinge area. */
   lines: Position[][];
   lengthMeters: number;
-  source: 'naturvardsverket';
+  source: 'naturvardsverket' | 'openstreetmap';
 }
 
 /** An ancient monument / cultural remain from RAÄ. */
