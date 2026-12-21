@@ -1,0 +1,90 @@
+{
+ "version": 0.6,
+ "generator": "Overpass API 0.7.62.11 87bfad18",
+ "osm3s": {
+  "timestamp_osm_base": "2026-12-21T14:34:06Z",
+  "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+ },
+ "elements": [
+  {
+   "type": "node",
+   "id": 2309781530,
+   "lat": 59.1520221,
+   "lon": 18.0372181,
+   "tags": {
+    "fireplace": "yes",
+    "leisure": "firepit",
+    "mapillary": "429653496331008",
+    "name": "Eldplats",
+    "tourism": "picnic_site",
+    "wikidata": "Q121411342"
+   }
+  },
+  {
+   "type": "node",
+   "id": 2508475961,
+   "lat": 59.1445707,
+   "lon": 18.0205287,
+   "tags": {
+    "fuel": "wood",
+    "leisure": "firepit",
+    "name": "Eldplats"
+   }
+  },
+  {
+   "type": "node",
+   "id": 1747122430,
+   "lat": 59.1440011,
+   "lon": 18.0352663,
+   "tags": {
+    "amenity": "shelter",
+    "fireplace": "yes",
+    "mapillary": "498784413020016",
+    "operator": "Huddinge kommun",
+    "shelter_type": "lean_to"
+   }
+  },
+  {
+   "type": "way",
+   "id": 239871466,
+   "center": {
+    "lat": 59.1620738,
+    "lon": 17.8816423
+   },
+   "tags": {
+    "amenity": "bbq",
+    "building": "yes",
+    "fireplace": "yes",
+    "mapillary": "1164727137391292",
+    "tourism": "picnic_site",
+    "wikidata": "Q121411175"
+   }
+  },
+  {
+   "type": "way",
+   "id": 1198787908,
+   "center": {
+    "lat": 59.1622771,
+    "lon": 17.8873286
+   },
+   "tags": {
+    "access": "customers",
+    "amenity": "shelter",
+    "building": "hut",
+    "capacity": "12",
+    "description": "10-12 pers. sleeping",
+    "door": "yes",
+    "fireplace": "yes",
+    "image": "https://vindskyddskartan.se/api/images/6742C7E812998787.jpg",
+    "lockable": "no",
+    "name:signed": "Fjällfinakåtan",
+    "operator": "Lida",
+    "roof:shape": "pyramidal",
+    "shelter_type": "weather_shelter",
+    "sleeping": "dedicated",
+    "url": "https://vindskyddskartan.se/en/places/3066/Fj%C3%A4llfinak%C3%A5tan",
+    "wikidata": "Q114838811"
+   }
+  }
+ ]
+}
