@@ -102,7 +102,13 @@ export function useLocationTracking({ fallback, isInPlayArea, override = null }:
     };
 
     Location.watchPositionAsync(
-      { accuracy: Location.Accuracy.High, distanceInterval: 4, timeInterval: 1500 },
+      {
+        accuracy: Location.Accuracy.High,
+        distanceInterval: 4,
+        timeInterval: 1500,
+        // GPS is enough; without this Android asks about Google's network positioning.
+        mayShowUserSettingsDialog: false,
+      },
       onPosition,
       onError,
     ).then(keep, onError);

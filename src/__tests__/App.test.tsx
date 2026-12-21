@@ -149,6 +149,20 @@ it('uncovers land and visits the reserve while walking in Huddinge', async () =>
   expect(screen.getByText(/Platsen är osäker/)).toBeTruthy();
 });
 
+it('follows the player until the user pans away', async () => {
+  await openMap();
+  const walkTo = await startWalking();
+  await walkTo(59.2553, 17.9205);
+  await receive({ ...camera, zoom: 15.8, centerLat: 59.2553, centerLng: 17.9205 });
+  await walkTo(59.2554, 17.9205);
+  // Without a zoom, so that the user's own zoom is kept.
+  expect(last('FOCUS_LOCATION')).toEqual({ type: 'FOCUS_LOCATION', lat: 59.2554, lng: 17.9205 });
+
+  await receive({ ...camera, zoom: 15.8, centerLat: 59.265, centerLng: 17.9205 });
+  await walkTo(59.2555, 17.9205);
+  expect(last('FOCUS_LOCATION')).toMatchObject({ lat: 59.2554 });
+});
+
 it('stays by Gömmaren when the phone is somewhere else, without giving progress', async () => {
   await openMap();
   expect(screen.getByText(/Tillåt plats/)).toBeTruthy();

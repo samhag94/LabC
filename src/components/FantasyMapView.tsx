@@ -22,6 +22,8 @@ import {
   type RNToMapMessage,
   type TiltMode,
 } from '../types/mapBridge';
+import { haversineDistance } from '../utils/coordinates';
+import { zoomToDistance } from '../utils/mapProjection';
 import { getWeatherEffects } from '../utils/weatherEffects';
 import { MapControls } from './MapControls';
 import { COLORS, FLOATING } from './theme';
@@ -72,6 +74,12 @@ const SOURCE = { html: mapEngine.html, baseUrl: 'about:blank' };
 /** Zoom when jumping to the player. */
 const PLAYER_ZOOM = 15.4;
 
+/**
+ * The camera follows the player while they are this close to the middle of the
+ * view, as a share of the camera distance. Panning further away stops it.
+ */
+const FOLLOW_REACH = 0.12;
+
 type Status = 'loading' | 'ready' | 'failed';
 
 export function FantasyMapView(props: FantasyMapViewProps) {
@@ -101,6 +109,20 @@ export function FantasyMapView(props: FantasyMapViewProps) {
 
   useEffect(() => {
     if (connection) send({ type: 'UPDATE_PLAYER', player });
+  }, [connection, send, player]);
+
+  const followed = useRef(player);
+  const view = useRef<CameraState | null>(null);
+  useEffect(() => {
+    const previous = followed.current;
+    followed.current = player;
+    if (!connection || !player || !previous || !view.current) return;
+    if (previous.lat === player.lat && previous.lng === player.lng) return;
+    const { centerLat, centerLng, zoom } = view.current;
+    const offset = haversineDistance(previous, { lat: centerLat, lng: centerLng });
+    if (offset <= zoomToDistance(zoom) * FOLLOW_REACH) {
+      send({ type: 'FOCUS_LOCATION', lat: player.lat, lng: player.lng });
+    }
   }, [connection, send, player]);
 
   useEffect(() => {
@@ -158,6 +180,7 @@ export function FantasyMapView(props: FantasyMapViewProps) {
       case 'CAMERA_CHANGED': {
         const { type: _, ...next } = message;
         setCamera(next);
+        view.current = next;
         if (status === 'ready') startView.current = { lat: next.centerLat, lng: next.centerLng, zoom: next.zoom };
         return props.onCameraChanged?.(next);
       }
