@@ -11,6 +11,7 @@ import {
   type MapToRNMessage,
   type MapWorld,
   type PlayerState,
+  type PoiKind,
   type RevealedCircle,
   type RNToMapMessage,
 } from '../../types/mapBridge';
@@ -154,7 +155,8 @@ class MapEngine {
       case 'UPDATE_WEATHER':
         return this.weather.set(message.effects);
       case 'FOCUS_LOCATION': {
-        const { zoom, bearing, instant } = message;
+        const { zoom, bearing, instant, follow } = message;
+        if (follow) return this.rig.glideTo(toScene(message));
         const change = { ...toScene(message), ...(zoom !== undefined && { zoom }), ...(bearing !== undefined && { bearing }) };
         return this.rig.flyTo(change, instant);
       }
@@ -221,22 +223,17 @@ class MapEngine {
   }
 
   private tap(sx: number, sy: number): boolean {
+    const report = (id: string, kind: PoiKind, location: LatLng): true => {
+      const at = fromScene(this.pointUnder(sx, sy));
+      send({ type: 'POI_TAPPED', id, kind, at, distanceMeters: this.distanceTo(location) });
+      return true;
+    };
     const marker = this.markers.pick(sx, sy, this.rig, this.groundY);
-    if (marker) {
-      send({ type: 'POI_TAPPED', id: marker.id, kind: marker.kind, distanceMeters: this.distanceTo(marker.location) });
-      return true;
-    }
+    if (marker) return report(marker.id, marker.kind, marker.location);
     const reserve = this.labels.pick(sx, sy);
-    if (reserve) {
-      send({ type: 'POI_TAPPED', id: reserve.id, kind: 'reserve', distanceMeters: this.distanceTo(reserve.location) });
-      return true;
-    }
+    if (reserve) return report(reserve.id, 'reserve', reserve.location);
     const trail = this.trailUnder(sx, sy);
-    if (trail) {
-      send({ type: 'POI_TAPPED', id: trail.id, kind: 'trail', distanceMeters: this.distanceTo(fromScene(trail.point)) });
-      return true;
-    }
-    return false;
+    return trail ? report(trail.id, 'trail', fromScene(trail.point)) : false;
   }
 
   private trailUnder(sx: number, sy: number): { id: string; point: ScenePoint } | null {

@@ -29,7 +29,8 @@ export const HUDDINGE_TRAIL_IDS = [584460, 584461, 584534, 584559, 584562, 58462
 
 /**
  * Quick-jump places for demo mode. Reserve positions are label points computed
- * from Naturvårdsregistret; monument positions come from RAÄ's register.
+ * from Naturvårdsregistret; monument positions come from RAÄ's register and
+ * Fullersta gård from OpenStreetMap.
  */
 export const HUDDINGE_SPOTS: HuddingeSpot[] = [
   {
@@ -37,6 +38,12 @@ export const HUDDINGE_SPOTS: HuddingeSpot[] = [
     name: 'Huddinge centrum',
     description: 'Mitt i kommunen, en bra startpunkt.',
     location: HUDDINGE_CENTER,
+  },
+  {
+    id: 'fullersta',
+    name: 'Fullersta',
+    description: 'Fullersta gård, strax väster om centrum.',
+    location: { lat: 59.23888, lng: 17.97481 },
   },
   {
     id: 'gommaren',

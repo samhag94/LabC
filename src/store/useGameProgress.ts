@@ -137,6 +137,20 @@ export function createGameStore(boundary: GameWorld['boundary']) {
         player: LatLng | null,
         weather: WeatherCategory | null,
       ): boolean => apply((progress, now) => discoverMonument(progress, monument, player, weather, now)),
+      /** Deletes the saved game and starts over. Cannot be undone. */
+      resetProgress: async (): Promise<void> => {
+        if (!snapshot.isLoaded) return;
+        if (saveTimer) clearTimeout(saveTimer);
+        saveTimer = null;
+        // The old save is gone on purpose, so new progress may be written.
+        canSave = true;
+        set({ progress: NEW_GAME, celebrations: [] });
+        try {
+          await AsyncStorage.removeItem(PROGRESS_KEY);
+        } catch (error) {
+          console.warn('Kunde inte ta bort det sparade äventyret', error);
+        }
+      },
       /** Clears the dot on the journal button. */
       markBadgesSeen: (): void => {
         apply((progress) => (progress.unseenBadges.length > 0 ? { ...progress, unseenBadges: [] } : progress));

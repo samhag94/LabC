@@ -24,7 +24,7 @@ import { monumentXp, XP } from '../utils/progression';
 import { MonumentDetails } from './MonumentDetails';
 import { ProgressBar } from './ProgressBar';
 import { SourceLink } from './SourceLink';
-import { COLORS, FLOATING } from './theme';
+import { COLORS, FLOATING, MAX_SHEET_SHARE } from './theme';
 
 export interface PoiRef {
   id: string;
@@ -41,9 +41,6 @@ interface PoiDetailSheetProps {
   onClose: () => void;
   onLayout?: (event: LayoutChangeEvent) => void;
 }
-
-/** Leaves the middle of the map visible, where the chosen place is. */
-const MAX_HEIGHT_SHARE = 0.46;
 
 /** The glow around the button tells children where to press. */
 function DiscoverButton({ xp, onPress }: { xp: number; onPress: () => void }) {
@@ -118,7 +115,7 @@ export function PoiDetailSheet({ poi, datasets, progress, player, onDiscover, on
       </View>
       <ScrollView
         key={`${poi.id}:${Boolean(discovery)}`}
-        style={{ maxHeight: height * MAX_HEIGHT_SHARE - 80 }}
+        style={{ maxHeight: height * MAX_SHEET_SHARE - 80 }}
         contentContainerStyle={styles.content}
       >
         {reserve && (

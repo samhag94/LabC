@@ -12,6 +12,7 @@ import { formatCount, formatDate, formatPercent } from '../utils/format';
 import { landmarkFor } from '../utils/mapWorld';
 import { getMonumentStory } from '../utils/monumentStory';
 import { badgeProgress, BADGES, type Badge } from '../utils/progression';
+import { Chip } from './Chip';
 import { PoiDetailSheet, type PoiRef } from './PoiDetailSheet';
 import { ProgressBar } from './ProgressBar';
 import { COLORS, FLOATING } from './theme';
@@ -212,12 +213,11 @@ function MonumentsTab({ datasets, progress, bottom, onOpen, onShowOnMap }: TabPr
           </Text>
           <ProgressBar value={found.length / total} label="Upptäckta fornlämningar" />
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-            <Chip label="Alla" count={found.length} isSelected={group === null} onPress={() => setGroup(null)} />
+            <Chip label={`Alla ${found.length}`} isSelected={group === null} onPress={() => setGroup(null)} />
             {GROUPS.map(({ kind, label }) => (
               <Chip
                 key={kind}
-                label={label}
-                count={found.filter(({ type }) => landmarkFor(type) === kind).length}
+                label={`${label} ${found.filter(({ type }) => landmarkFor(type) === kind).length}`}
                 isSelected={group === kind}
                 onPress={() => setGroup(kind)}
               />
@@ -274,7 +274,9 @@ function NatureTab({ datasets, progress, bottom, onShowOnMap }: TabProps) {
             />
             <View style={styles.reserve}>
               <View style={styles.xpRow}>
-                <Text style={[styles.strong, styles.shrink]}>{reserve.name}</Text>
+                <Text style={[styles.strong, styles.shrink]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.8}>
+                  {reserve.name}
+                </Text>
                 <Text style={styles.muted}>{formatPercent(share)}</Text>
               </View>
               <ProgressBar value={share} label={`Utforskat i ${reserve.name}`} />
@@ -301,22 +303,6 @@ function NatureTab({ datasets, progress, bottom, onShowOnMap }: TabProps) {
         </View>
       ))}
     </ScrollView>
-  );
-}
-
-function Chip(props: { label: string; count: number; isSelected: boolean; onPress: () => void }) {
-  const { label, count, isSelected, onPress } = props;
-  return (
-    <Pressable
-      accessibilityRole="button"
-      accessibilityState={{ selected: isSelected }}
-      onPress={onPress}
-      style={[styles.chip, isSelected && styles.chipSelected]}
-    >
-      <Text style={[styles.chipText, isSelected && styles.onForest]}>
-        {label} {count}
-      </Text>
-    </Pressable>
   );
 }
 
@@ -380,9 +366,6 @@ const styles = StyleSheet.create({
 
   listHeader: { gap: 10 },
   chips: { gap: 8, paddingVertical: 2 },
-  chip: { minHeight: 40, justifyContent: 'center', borderRadius: 20, paddingHorizontal: 14, borderWidth: 1, borderColor: COLORS.line },
-  chipSelected: { borderColor: COLORS.forest, backgroundColor: COLORS.forest },
-  chipText: { fontSize: 14, fontWeight: '600', color: COLORS.ink },
 
   item: { ...FLOATING, elevation: 1, shadowOpacity: 0.1, flexDirection: 'row', alignItems: 'center', gap: 10, borderRadius: 14, padding: 10 },
   itemMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 44 },

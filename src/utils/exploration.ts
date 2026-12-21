@@ -8,8 +8,8 @@
  */
 import type { LatLng, PolygonRings, Position } from '../types/geo';
 import type { RevealedCircle } from '../types/mapBridge';
-import { positionToLatLng } from './coordinates';
-import { positionToScene, sceneDistance, toScene, WORLD_RECT, type ScenePoint } from './mapProjection';
+import { isPointInPolygon, positionToLatLng } from './coordinates';
+import { fromScene, positionToScene, sceneDistance, toScene, WORLD_RECT, type ScenePoint } from './mapProjection';
 import { FOG_REVEAL_RADIUS_M } from './mapVisibility';
 
 /** Side of a grid cell in metres. */
@@ -130,7 +130,7 @@ export function isNearArea(point: LatLng, polygons: PolygonRings[], margin: numb
       const points = ring.map(positionToScene);
       for (const crossing of crossingsAt(points, z)) if (crossing > x) inside = !inside;
       for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
-        if (distanceToSegment({ x, z }, points[j]!, points[i]!) <= margin) return true;
+        if (sceneDistance({ x, z }, closestOnSegment({ x, z }, points[j]!, points[i]!)) <= margin) return true;
       }
     }
     if (inside) return true;
@@ -138,11 +138,28 @@ export function isNearArea(point: LatLng, polygons: PolygonRings[], margin: numb
   return false;
 }
 
-function distanceToSegment(point: ScenePoint, a: ScenePoint, b: ScenePoint): number {
+function closestOnSegment(point: ScenePoint, a: ScenePoint, b: ScenePoint): ScenePoint {
   const [dx, dz] = [b.x - a.x, b.z - a.z];
   const lengthSquared = dx * dx + dz * dz;
   const t = lengthSquared && Math.min(1, Math.max(0, ((point.x - a.x) * dx + (point.z - a.z) * dz) / lengthSquared));
-  return sceneDistance(point, { x: a.x + t * dx, z: a.z + t * dz });
+  return { x: a.x + t * dx, z: a.z + t * dz };
+}
+
+/** The point itself if it is inside one of the areas, otherwise the nearest point on their edges. */
+export function clampToAreas(point: LatLng, polygons: readonly PolygonRings[]): LatLng {
+  if (polygons.some((polygon) => isPointInPolygon(point, polygon))) return point;
+  const outside = toScene(point);
+  let nearest = outside;
+  let shortest = Infinity;
+  for (const ring of polygons.flat()) {
+    const points = ring.map(positionToScene);
+    for (let i = 0, j = points.length - 1; i < points.length; j = i++) {
+      const candidate = closestOnSegment(outside, points[j]!, points[i]!);
+      const distance = sceneDistance(outside, candidate);
+      if (distance < shortest) [shortest, nearest] = [distance, candidate];
+    }
+  }
+  return fromScene(nearest);
 }
 
 /**

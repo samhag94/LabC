@@ -1,4 +1,4 @@
-/** The panel at the top of the map: level, experience, steps, exploration and weather. */
+/** The panel at the top of the map: level, experience, steps, exploration, demo mode and weather. */
 import MaterialCommunityIcons from '@expo/vector-icons/MaterialCommunityIcons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { formatCount, formatPercent } from '../utils/format';
@@ -13,12 +13,16 @@ interface HudOverlayProps {
   /** Explored share of Huddinge, from 0 to 1. */
   exploration: number;
   weather: WeatherPillProps;
+  isDemo: boolean;
+  /** Starts demo mode, or opens and closes its drawer. */
+  onDemoPress: () => void;
   /** Shows a dot on the journal button. */
   hasNewBadge: boolean;
   onOpenJournal: () => void;
 }
 
-export function HudOverlay({ level, stepsToday, exploration, weather, hasNewBadge, onOpenJournal }: HudOverlayProps) {
+export function HudOverlay(props: HudOverlayProps) {
+  const { level, stepsToday, exploration, weather, isDemo, onDemoPress, hasNewBadge, onOpenJournal } = props;
   return (
     <View style={styles.panel}>
       <View style={styles.row}>
@@ -58,6 +62,16 @@ export function HudOverlay({ level, stepsToday, exploration, weather, hasNewBadg
         <View style={styles.weather}>
           <WeatherPill {...weather} />
         </View>
+        <Pressable
+          accessibilityRole="button"
+          accessibilityLabel="Demoläge"
+          accessibilityState={{ selected: isDemo }}
+          hitSlop={{ top: 4, bottom: 10, left: 4, right: 10 }}
+          onPress={onDemoPress}
+          style={({ pressed }) => [styles.demo, isDemo && styles.demoOn, pressed && styles.pressed]}
+        >
+          <MaterialCommunityIcons name="presentation-play" size={20} color={isDemo ? COLORS.parchment : COLORS.forest} />
+        </Pressable>
       </View>
     </View>
   );
@@ -104,4 +118,14 @@ const styles = StyleSheet.create({
   stat: { flexDirection: 'row', alignItems: 'center', gap: 5 },
   statText: { fontSize: 15, fontWeight: '600', color: COLORS.ink },
   weather: { flex: 1, alignItems: 'flex-end' },
+  /** As wide as the journal button above it. */
+  demo: {
+    width: 46,
+    height: 36,
+    borderRadius: 14,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: COLORS.parchmentDark,
+  },
+  demoOn: { backgroundColor: COLORS.rust },
 });
